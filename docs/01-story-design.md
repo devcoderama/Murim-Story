@@ -1,8 +1,12 @@
-# Murim Story — Desain Cerita
+# Murim Pixel Story — Desain Cerita
 
-Game cerita Murim (Godot 2D, portrait, pixel art). **Beda dengan
+Game cerita Murim (Godot 4, portrait, pixel art). **Beda dengan
 Murim-WorldBox** (sandbox simulasi): di sini satu tokoh, satu cerita
 bercabang, 3 alur dengan ending berbeda-beda.
+
+Format data cerita (kontrak resmi): **`SCHEMA.md`** — JSON di
+`assets/story/`, satu file per bab. Dokumen ini berisi desain ceritanya;
+`SCHEMA.md` berisi aturan teknisnya.
 
 ## Premis
 
@@ -69,52 +73,29 @@ Ending (3):
 3. **Pengkhianat** (pahit-manis): berbalik melawan kultus — tak satu pun
    dunia menerimanya, tapi kemanusiaannya selamat.
 
-## Sistem
+## Sistem — Karma / Alignment
 
-- **Flag pilihan**: `belas_kasih`, `dendam`, `kesetiaan`, `ambisi`,
-  `kehormatan`, `kekuasaan` (angka, naik lewat pilihan).
-- **Hubungan**: tiap tokoh kunci punya skor hubungan — membuka/menutup
-  adegan dan ending.
+- **Karma** −100 (kejam/egois) s.d. +100 (welas asih/baik). Mulai 0.
+- **Alignment** −100 (Demonic) s.d. +100 (Righteous). Mulai 0.
+  Pilih alur memberi bias awal: Ortodoks +10, Unortodoks 0, Demonic −10.
+- **Flag pilihan**: flag bernama (mis. `bersumpah`, `dendam`,
+  `ampuni_musuh`, `terima_ilmu_iblis`) — daftar lengkap di `SCHEMA.md` §3.
+- **Hubungan**: tiap tokoh kunci punya skor hubungan (−100..+100) —
+  membuka/menutup adegan dan ending.
 - **Kultivasi**: realm tokoh naik lewat latihan + peristiwa (1–8,
   sama seperti Murim-WorldBox).
-- **Ending**: ditentukan flag + hubungan + pilihan kunci terakhir tiap
-  alur. Layar ending menampilkan judul, teks penutup, dan daftar
-  ending yang sudah dibuka (galeri ending).
-
-## Format data cerita (KONTRAK — engine + konten wajib ikut ini)
-
-Satu file JSON per bab di `data/story/`, contoh:
-
-```json
-{
-  "id": "prologue",
-  "title": "Prolog — Malam Pedang Patah",
-  "scenes": [
-    {"id": "p1", "bg": "sect_burn", "speaker": "Narasi",
-     "text": "...", "next": "p2"},
-    {"id": "p2", "speaker": "Guru", "text": "...",
-     "choices": [
-       {"text": "Pegang tangan Guru", "next": "p3",
-        "set": {"belas_kasih": 1}},
-       {"text": "Kejar penyerang", "next": "p4",
-        "set": {"dendam": 1}}
-     ]},
-    {"id": "p9", "speaker": "Narasi", "text": "...",
-     "ending": {"path": "ortodoks", "id": "pemimpin_aliansi",
-                "title": "Pemimpin Aliansi"}}
-  ]
-}
-```
-
-Field scene: `id`, `bg` (kunci latar), `speaker` (nama / "Narasi"),
-`text`, `next` (default), `choices[]` (`text`, `next`, `set`,
-`requires`), `ending` (opsional, memicu layar ending).
+- **Ending**: ditentukan alur + rentang alignment + ambang karma + flag
+  kunci + hubungan. Engine menegakkan syarat ending (fallback per alur
+  bila syarat tak terpenuhi — lihat `SCHEMA.md` §4). Layar ending
+  menampilkan judul, teks penutup, dan daftar ending yang sudah dibuka
+  (galeri ending).
 
 ## Fase 1 (slice playable)
 
-- Engine (AI2): dialog + pilihan + flag + save/load JSON + layar pilih
-  alur + layar ending + menu utama.
-- Konten (AI3): prolog + Bab 1 tiap alur + 1 ending per alur
+- Engine (Lead/Ember): dialog + pilihan + Karma/Alignment + save/load
+  JSON + layar pilih alur + layar ending + menu utama.
+- Konten (AI2 Narrative): prolog + Bab 1 tiap alur + 1 ending per alur
   (Ortodoks: Pendekar Keadilan; Unortodoks: Pengembara Bebas;
   Demonic: Pengkhianat).
+- Aset (AI3 Asset): background + potret tokoh + UI prolog/Bab 1.
 - Fase 2: 2 ending tersisa per alur (total 9) + Bab 2–3 tiap alur.
