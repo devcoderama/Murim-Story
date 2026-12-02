@@ -21,6 +21,8 @@ FLAG_REGISTRY = {
 REL_NPCS = {
     "lian", "feng", "pemimpin_aliansi", "tuan_rubah", "mei", "dao",
     "xue", "mo", "tetua_kultus", "guru",
+    # Tokoh baru Fase 2 (AI2, docs/02-characters.md) — ditambah Lead 2 Des.
+    "tetua_wu", "kapten_wei", "tuan_qian", "lao_chen", "bai_gu", "a_zhu",
 }
 SET_KEYS = {"karma", "align", "flags", "rel"}
 REQUIRES_KEYS = {"karma_min", "karma_max", "align_min", "align_max", "flags", "rel"}
@@ -162,6 +164,10 @@ def main() -> int:
                 for key in ("path", "id", "title"):
                     if not e.get(key):
                         err(f"{slabel}: ending butuh {key}")
+                # priority (SCHEMA §4): 1 terbaik, 2 tengah, 3 fallback.
+                pr = e.get("priority")
+                if not isinstance(pr, int) or isinstance(pr, bool) or pr < 1 or pr > 3:
+                    err(f"{slabel}: ending butuh priority 1-3 (1 terbaik, 2 tengah, 3 fallback)")
                 check_set_requires(slabel, e.get("requires", {}), False)
         # Target next harus ada.
         for s in scenes:

@@ -18,6 +18,9 @@ const FLAG_REGISTRY := [
 const REL_NPCS := [
 	"lian", "feng", "pemimpin_aliansi", "tuan_rubah", "mei", "dao",
 	"xue", "mo", "tetua_kultus", "guru",
+	# Tokoh baru Fase 2 (AI2, docs/02-characters.md) — ditambah Lead
+	# 2 Des (boleh dipakai di set/requires mulai Fase 2).
+	"tetua_wu", "kapten_wei", "tuan_qian", "lao_chen", "bai_gu", "a_zhu",
 ]
 const SET_KEYS := ["karma", "align", "flags", "rel"]
 const REQUIRES_KEYS := [
@@ -126,6 +129,65 @@ func find_ending_scene(file_id: String, ending_id: String) -> Dictionary:
 	return {}
 
 
+func is_ending_file(file_id: String) -> bool:
+	# True bila file punya minimal satu scene ending.
+	return not get_ending_nodes(file_id).is_empty()
+
+
+func get_ending_nodes(file_id: String) -> Array:
+	# Semua scene ending di file, dalam urutan file.
+	var ch: Dictionary = chapters.get(file_id, {})
+	var out: Array = []
+	for s in ch.get("scenes", []):
+		if (s as Dictionary).has("ending"):
+			out.append(s)
+	return out
+
+
+func get_ending_chain_start(file_id: String, ending_scene_id: String) -> String:
+	# Awal rantai adegan penutup sebuah ending: telusuri mundur dari
+	# scene ending lewat pointer `next` (dan `next` pilihan) di file
+	# yang sama sampai scene yang tidak punya pendahulu di file itu.
+	# Rantai penutup tidak pernah keluar file (pendahulunya ada di bab
+	# sebelumnya, mis. ch3 s14 -> ending:e5), jadi penelusuran berhenti
+	# di scene pertama rantai (e1 / e5 / e9).
+	# BATAS: penelusuran BERHENTI bila pendahulunya adalah scene ending
+	# lain — mis. e8 (ending terbaik) punya `next: "e1"` (tautan
+	# fallback AI2 ke rantai tengah); itu BUKAN bagian rantai e4, jadi
+	# awal rantai e4 adalah e1, bukan e5. Tanpa batas ini, telusur dari
+	# e4 akan berputar e4->e3->e2->e1->e8->e7->e6->e5 (salah).
+	var ch: Dictionary = chapters.get(file_id, {})
+	var scenes: Array = ch.get("scenes", [])
+	var ending_ids := {}
+	for s in scenes:
+		if (s as Dictionary).has("ending"):
+			ending_ids[str(s.get("id", ""))] = true
+	var pred := {}
+	for s in scenes:
+		var sid := str(s.get("id", ""))
+		var targets: Array = []
+		var nxt := str(s.get("next", ""))
+		if not nxt.is_empty():
+			targets.append(nxt)
+		for c in s.get("choices", []):
+			var cn := str((c as Dictionary).get("next", ""))
+			if not cn.is_empty():
+				targets.append(cn)
+		for t in targets:
+			var r: Array = resolve_next(file_id, t)
+			if str(r[0]) == file_id and not str(r[1]).is_empty():
+				pred[str(r[1])] = sid
+	var cur := ending_scene_id
+	var guard := 0
+	while guard < 50 and pred.has(cur):
+		var prev: String = str(pred[cur])
+		if ending_ids.has(prev):
+			break
+		guard += 1
+		cur = prev
+	return cur
+
+
 func get_fallback_ending_id(path: String) -> String:
 	return str(FALLBACK_ENDINGS.get(path, ""))
 
@@ -198,6 +260,18 @@ func _validate_scene(file_id: String, s: Dictionary, seen_ids: Dictionary) -> vo
 		for key in ["path", "id", "title"]:
 			if str(e.get(key, "")).is_empty():
 				errors.append("%s: ending butuh %s" % [label, key])
+		# priority (SCHEMA §4): 1 = terbaik, 2 = tengah, 3 = fallback.
+		# Wajib di semua scene ending — engine memakai ini untuk
+		# memilih ending saat masuk file ending (resolusi prioritas).
+		# Catatan: parser JSON Godot mengembalikan angka sebagai float,
+		# jadi terima int MAUPUN float (asal bilangan bulat 1-3).
+		var pr: Variant = e.get("priority", null)
+		var pr_ok := false
+		if pr != null and (typeof(pr) == TYPE_INT or typeof(pr) == TYPE_FLOAT):
+			var pri := int(pr)
+			pr_ok = pri >= 1 and pri <= 3 and float(pri) == float(pr)
+		if not pr_ok:
+			errors.append("%s: ending butuh priority 1-3 (1 terbaik, 2 tengah, 3 fallback)" % label)
 		_check_set_requires(label, e.get("requires", {}), false)
 
 

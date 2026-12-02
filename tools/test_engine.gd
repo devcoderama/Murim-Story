@@ -62,6 +62,13 @@ func _run_unit() -> void:
 	_check("loader: resolve next lintas file", loader.resolve_next("prologue", "ch1-ortodoks:s1") == ["ch1-ortodoks", "s1"])
 	_check("loader: temukan scene ending fallback", not loader.find_ending_scene("ch1-ortodoks", "gugur").is_empty())
 	_check("loader: fallback ortodoks = gugur", loader.get_fallback_ending_id("ortodoks") == "gugur")
+	# --- 1b. Helper resolusi ending (baru, 2 Des) ---
+	_check("loader: ch1-ortodoks adalah file ending", loader.is_ending_file("ch1-ortodoks"))
+	_check("loader: prologue bukan file ending", not loader.is_ending_file("prologue"))
+	_check("loader: 3 scene ending di fixture", loader.get_ending_nodes("ch1-ortodoks").size() == 3)
+	_check("loader: awal rantai ending terbaik = s0b", loader.get_ending_chain_start("ch1-ortodoks", "s4") == "s0b")
+	_check("loader: awal rantai ending tengah = s1", loader.get_ending_chain_start("ch1-ortodoks", "s2") == "s1")
+	_check("loader: awal rantai ending fallback = s3", loader.get_ending_chain_start("ch1-ortodoks", "s3") == "s3")
 
 	# --- 2. GameState ---
 	var st := GameState.new()
@@ -129,15 +136,38 @@ func _run_integration() -> void:
 	_check("main: ending tercatat di save", GameState.load_saved().is_ending_unlocked("ortodoks", "pendekar_keadilan"))
 
 	# --- 5. Jalur fallback (syarat ending tidak terpenuhi -> gugur) ---
+	# Perilaku BARU (2 Des): resolusi saat MASUK file langsung melompat
+	# ke awal rantai fallback (s3) — pemain tidak lagi melihat s2.
 	main_node._state = GameState.new()
 	main_node._on_new_game()
 	main_node._on_advance()
 	main_node._on_choice_selected(1)
 	_check("main: pilihan 1 -> p3 (karma -5)", main_node._current_scene.get("id") == "p3" and main_node._state.karma == -5)
 	main_node._on_choice_selected(0)
-	main_node._on_advance()
-	_check("main: sampai s2 (jalur fallback)", main_node._current_scene.get("id") == "s2")
-	main_node._on_advance()
-	_check("main: fallback tampilkan scene gugur", main_node._current_scene.get("id") == "s3")
+	_check("main: resolusi masuk file -> rantai fallback s3", main_node._current_file == "ch1-ortodoks" and main_node._current_scene.get("id") == "s3")
 	main_node._on_advance()
 	_check("main: ending fallback tercatat (gugur)", GameState.load_saved().is_ending_unlocked("ortodoks", "gugur"))
+
+	# --- 6. Resolusi prioritas ending (terbaik -> tengah -> fallback) ---
+	main_node._state = GameState.new()
+	main_node._state.path = "ortodoks"
+	main_node._state.karma = 60
+	main_node._state.align = 60
+	_check("main: resolve -> rantai terbaik s0b", main_node._resolve_ending_entry("ch1-ortodoks") == "s0b")
+	main_node._state.karma = 5
+	main_node._state.align = 10
+	_check("main: resolve -> rantai tengah s1", main_node._resolve_ending_entry("ch1-ortodoks") == "s1")
+	main_node._state.karma = -5
+	main_node._state.align = 0
+	_check("main: resolve -> rantai fallback s3", main_node._resolve_ending_entry("ch1-ortodoks") == "s3")
+	# Integrasi: masuk file dengan state terbaik -> tampil s0b, lalu
+	# s4, lalu layar ending pemimpin_aliansi tercatat.
+	main_node._state.karma = 60
+	main_node._state.align = 60
+	main_node._current_file = "prologue"
+	main_node._show_scene("ch1-ortodoks", "s1")
+	_check("main: masuk file (terbaik) -> s0b", main_node._current_scene.get("id") == "s0b")
+	main_node._on_advance()
+	_check("main: s0b -> s4 (ending terbaik)", main_node._current_scene.get("id") == "s4")
+	main_node._on_advance()
+	_check("main: ending terbaik tercatat (pemimpin_aliansi)", GameState.load_saved().is_ending_unlocked("ortodoks", "pemimpin_aliansi"))
