@@ -132,7 +132,8 @@ Flag baru HANYA boleh ditambah lead (update daftar ini + beri tahu tim).
 
 **NPC untuk `rel`** (harus ada di `docs/02-characters.md`): `lian`,
 `feng`, `pemimpin_aliansi`, `tuan_rubah`, `mei`, `dao`, `xue`, `mo`,
-`tetua_kultus`, `guru`.
+`tetua_kultus`, `guru`, `tetua_wu`, `kapten_wei`, `tuan_qian`,
+`lao_chen`, `bai_gu`, `a_zhu` (6 terakhir = tokoh baru Fase 2).
 
 **Bias awal alur (diterapkan ENGINE, bukan data cerita).** Alur dipilih
 pemain di pilihan akhir prolog (di dalam cerita — pilihan `next`
@@ -148,13 +149,30 @@ akhir prolog — akan dobel.
 "ending": {"path": "ortodoks", "id": "pendekar_keadilan",
            "title": "Pendekar Keadilan",
            "text": "Teks penutup ending.",
+           "priority": 2,
            "requires": {"align_min": 0, "karma_min": 0}}
 ```
 
 - `path` + `id` harus cocok dengan `docs/03-endings.md`.
-- `requires` (opsional): bila syarat TIDAK terpenuhi saat ending
-  tercapai, engine memakai ending fallback alur itu
-  (Ortodoks: `gugur`; Unortodoks: `dikhianati`; Demonic: `hancur`).
+- `priority` (wajib, int 1–3): urutan ending di file itu —
+  **1 = terbaik, 2 = tengah, 3 = fallback/buruk**. Tiap file ending
+  punya 3 ending (satu per prioritas); tiap ending = rantai adegan
+  penutup (mis. e5–e7) + 1 scene ending (mis. e8).
+- **Resolusi ending (aturan engine, 2 Des):** saat pemain MASUK
+  file ending (dari bab sebelumnya), engine mengevaluasi ketiga
+  ending MENURUT priority (1 dulu) dan memainkan rantai adegan
+  penutup ending yang syaratnya (`requires`) terpenuhi. Scene yang
+  dituju `next` (mis. `ending-ortodoks:e5`, awal rantai terbaik)
+  hanya penanda masuk — engine BOLEH melompat ke rantai lain (e1
+  atau e9) bila itu ending yang dicapai pemain. Jadi pemain hanya
+  melihat adegan penutup ending yang ia dapatkan. Bila syarat ending
+  berubah di dalam rantai penutup (pilihan di adegan penutup
+  mengubah karma/align/rel), engine resolve ulang di scene ending
+  dan memainkan rantai ending berikutnya yang lolos.
+- Fallback (priority 3) TIDAK punya `requires` — selalu lolos, jadi
+  selalu ada ending yang tercapai. Ending lama yang "langsung loncat
+  ke scene ending fallback" sudah TIDAK berlaku (itu melewati adegan
+  penutup fallback dan membuat ending tengah tak tercapai).
 - Ending yang terbuka TERSIMPAN (galeri ending).
 
 ## 5. Penamaan ID aset (STRICT)

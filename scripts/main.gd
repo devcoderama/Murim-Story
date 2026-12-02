@@ -19,7 +19,6 @@ var _choices: ChoiceView
 var _current_scene: Dictionary = {}
 var _current_file: String = ""
 var _showing_choices: bool = false
-var _already_fallback: bool = false
 
 
 func _ready() -> void:
@@ -99,7 +98,6 @@ func _on_new_game() -> void:
 	# penetapan alur + bias.
 	_state.reset()
 	_state.started = true
-	_already_fallback = false
 	if not _loader.chapters.has("prologue"):
 		_show_info("Cerita belum tersedia — file prologue.json belum ada.")
 		return
@@ -112,11 +110,48 @@ func _on_continue() -> void:
 		_show_menu()
 		return
 	_state = s
-	_already_fallback = false
 	_show_scene(_state.current_file, _state.current_scene)
 
 
+func _resolve_ending_entry(file_id: String) -> String:
+	# Kembalikan id scene awal rantai adegan penutup untuk ending yang
+	# dicapai pemain di file ending ini ("" = tidak ada / tidak bisa
+	# diputuskan, biarkan entry apa adanya). Urutan: priority 1
+	# (terbaik) dulu, lalu 2 (tengah), lalu 3 (fallback). Scene tanpa
+	# priority diurutkan terakhir (kompatibel data lama). Fallback
+	# (priority 3, tanpa requires) selalu lolos, jadi selalu ada yang
+	# terpilih bila file punya ending lengkap.
+	var nodes: Array = _loader.get_ending_nodes(file_id)
+	if nodes.is_empty():
+		return ""
+	nodes.sort_custom(func(a: Dictionary, b: Dictionary) -> bool:
+		var pa: int = int((a.get("ending", {}) as Dictionary).get("priority", 99))
+		var pb: int = int((b.get("ending", {}) as Dictionary).get("priority", 99))
+		return pa < pb
+	)
+	for n in nodes:
+		var e: Dictionary = n.get("ending", {})
+		if _state.check_requires(e.get("requires", {})):
+			return _loader.get_ending_chain_start(file_id, str(n.get("id", "")))
+	return ""
+
+
 func _show_scene(file_id: String, scene_id: String) -> void:
+	# Resolusi ending saat MASUK file ending (2 Des, perbaikan Lead):
+	# tiap file ending punya 3 rantai (terbaik / tengah / fallback)
+	# dan pemain masuk lewat awal rantai terbaik (mis. e5). Engine
+	# mengevaluasi ketiga ending MENURUT priority (SCHEMA §4: 1
+	# terbaik, 2 tengah, 3 fallback) dan melompat ke awal rantai
+	# adegan penutup ending yang syaratnya terpenuhi — supaya pemain
+	# hanya melihat adegan penutup ending yang ia dapatkan. Tanpa ini,
+	# masuk e5 + fallback lama membuat ending TENGAH tak tercapai
+	# (engine langsung loncat ke ending fallback) dan adegan penutup
+	# fallback (e9-e11) tak pernah dimainkan. Hanya saat masuk dari
+	# file lain; jalan di dalam file tidak di-resolve ulang.
+	if file_id != _current_file and _loader.is_ending_file(file_id):
+		var entry := _resolve_ending_entry(file_id)
+		if not entry.is_empty():
+			scene_id = entry
 	var scene: Dictionary = _loader.get_scene(file_id, scene_id)
 	if scene.is_empty():
 		_show_info("Scene tidak ditemukan: %s:%s" % [file_id, scene_id])
@@ -217,18 +252,22 @@ func _on_choice_selected(index: int) -> void:
 
 func _enter_ending(scene: Dictionary) -> void:
 	var e: Dictionary = scene["ending"]
-	# Syarat ending tidak terpenuhi -> pakai ending fallback alur itu.
-	# Fallback dicari sebagai scene ending lain di file yang sama; bila
-	# belum ada datanya (Fase 2), tampilkan ending yang tercapai saja.
-	if not _already_fallback and not _state.check_requires(e.get("requires", {})):
-		var fb_id: String = _loader.get_fallback_ending_id(str(e.get("path", "")))
-		var fb_scene: Dictionary = _loader.find_ending_scene(_current_file, fb_id)
-		if not fb_scene.is_empty():
-			_already_fallback = true
-			_show_scene(_current_file, str(fb_scene["id"]))
+	# Syarat ending ini TIDAK terpenuhi. Normalnya ini tidak terjadi
+	# — resolusi saat masuk file sudah memilih ending yang lolos —
+	# kecuali state berubah di dalam rantai penutup (pilihan di adegan
+	# penutup mengubah karma/align/rel). Jaring pengaman: resolve
+	# ulang menurut priority dan mainkan rantai ending yang lolos
+	# (bukan loncat langsung ke scene ending fallback seperti dulu —
+	# itu melewati adegan penutup fallback e9-e11 dan membuat ending
+	# tengah tak tercapai). Bila tidak ada yang lolos (data tidak
+	# lengkap), tampilkan ending ini saja.
+	if not _state.check_requires(e.get("requires", {})):
+		var entry := _resolve_ending_entry(_current_file)
+		var my_start := _loader.get_ending_chain_start(_current_file, str(scene.get("id", "")))
+		if not entry.is_empty() and entry != my_start:
+			_show_scene(_current_file, entry)
 			return
-		push_warning("Ending fallback '%s' belum ada datanya — tampilkan ending tercapai." % fb_id)
-	_already_fallback = false
+		push_warning("Ending '%s' syaratnya gagal dan tidak ada ending lain yang lolos — tampilkan ending ini." % str(e.get("id", "")))
 	_state.record_ending(str(e.get("path", "")), str(e.get("id", "")), str(e.get("title", "")))
 	_state.save()
 	var v := EndingView.new()
