@@ -180,6 +180,154 @@ ia latar menu utama.
   `#181C3A`, cahaya bulan kebiruan, kunang-kunang kuning kecil.
 - **Elemen WAJIB terlihat:** Pinus gelap berlapis, bulan, 
 ...[truncated 10432 chars]
+## 2A. Lokasi baru — Fase 2 (6 lokasi, untuk AI3)
+
+Enam lokasi baru Fase 2 (1–2 per alur). Id bg di bawah ini DIDAFTARKAN
+di sini untuk AI3 + Lead — **belum ada di `assets/manifest.json`**,
+jadi JSON cerita Fase 2 memakai bg sementara dari 7 bg lama (lihat
+baris "bg sementara di JSON" di tiap lokasi). Begitu AI3 menggambar
+bg barunya dan Lead mendaftarkannya di manifest, satu perbaikan kecil
+(seperti Fix 02/03) mengganti field `bg` di scene terkait ke id baru
+ini. Jangan ubah arti 8 background Fase 1.
+
+### `bg_library_night` — Perpustakaan Arsip Aliansi (malam)
+
+- **Dipakai di:** ch2-ortodoks s4 (Jin dan Lian menemukan surat
+  bersegel), s9 (Lian menunjukkan buku besar gudang), s10 (Tetua Wu
+  menangkap mereka di perpustakaan).
+- **Mood:** Sunyi + mengintip. Pengetahuan yang disembunyikan —
+  setiap rak bisa menyimpan bukti, setiap langkah bisa ketahuan.
+- **Waktu:** Malam.
+- **Sumber cahaya:** Lilin kecil di meja baca + cahaya bulan tipis
+  dari jendela tinggi.
+- **Suhu warna:** Dingin gelap — kayu gelap `#543218`, bayangan
+  tinta `#101020`, cahaya lilin hangat kecil.
+- **Elemen WAJIB terlihat:** Rak-rak arsip menjulang, gulungan dan
+  buku besar berdebu, meja baca dengan lilin, jendela tinggi.
+  Ruangan harus terasa DALAM — rak berulang ke belakang.
+- **TIDAK boleh ada:** Cahaya siang, keramaian, spanduk krem aula
+  besar, lilin merah kultus.
+- bg sementara di JSON: `bg_alliance_hall`.
+
+### `bg_training_ground_dawn` — Lapangan Latihan Aliansi (fajar)
+
+- **Dipakai di:** ch2-ortodoks s6 (Kapten Wei memperkenalkan diri
+  dan melatih Jin), s7 (Feng menantang sparring), s8 (terobosan ilmu
+  pedang Jin).
+- **Mood:** Segar + tegang. Fajar yang jujur — tempat pedang bicara
+  tanpa kata.
+- **Waktu:** Fajar.
+- **Sumber cahaya:** Matahari fajar rendah.
+- **Suhu warna:** Hangat (`#FFB778` / `#FFD696`) di atas tanah
+  latihan yang dingin.
+- **Elemen WAJIB terlihat:** Tanah latihan yang dipadatkan, rak
+  pedang kayu, tiang-tiang latihan, kabut tipis pagi, pegunungan di
+  kejauhan.
+- **TIDAK boleh ada:** Aula megah, lampion pasar, api kebakaran,
+  malam.
+- bg sementara di JSON: `bg_mountain_dawn`.
+
+### `bg_black_market_night` — Pasar Gelap (malam)
+
+- **Dipakai di:** ch3-unortodoks s1–s13 (lelang pasar gelap —
+  tempat Qian membayar para pembunuh bertopeng, dan tempat Jin
+  membongkar pembayarannya).
+- **Mood:** Tegang + rahasia. Semua orang menawar, tidak ada yang
+  tersenyum.
+- **Waktu:** Malam.
+- **Sumber cahaya:** Lampion redup + lilin di panggung lelang.
+- **Suhu warna:** Dingin gelap dengan titik-titik cahaya hangat —
+  ungu gelap dan hitam dominan, emas redup di panggung.
+- **Elemen WAJIB terlihat:** Panggung lelang kayu di tengah,
+  lampion redup, wajah-wajah bertudung (siluet, tanpa wajah
+  detail), barang-barang terlarang di peti, buku bersampul hitam
+  di tangan pelelang.
+- **TIDAK boleh ada:** Cahaya siang, kios warna-warni yang ceria,
+  keramaian pasar siang. Jangan gambar pasar siang yang
+  digelapkan — ini pasar yang memang hidup di malam hari.
+- **bg sementara di JSON:** `bg_market_day`.
+
+### `bg_teahouse_dusk` — Kedai Teh Lao Chen (senja)
+
+- **Dipakai di:** ch2-unortodoks s4, s10 (kedai teh Lao Chen —
+  tempat Mei menemukan jejak pengembara yang menghilang, dan
+  tempat Lao Chen mengatur jalan masuk ke lelang).
+- **Mood:** Tenang + waspada. Satu-satunya tempat di kota di mana
+  kabar lebih berharga dari perak.
+- **Waktu:** Senja.
+- **Sumber cahaya:** Lampu minyak kedai + cahaya senja dari
+  jendela.
+- **Suhu warna:** Hangat kusam — cokelat teh, kayu tua, cahaya
+  senja jingga yang meredup.
+- **Elemen WAJIB terlihat:** Meja kayu tua dengan teko dan cangkir
+  teh, asap teh yang mengepul, jendela kecil dengan cahaya senja,
+  rak-rak kayu dengan toples teh. Kedai harus terasa kecil dan
+  tua, bukan megah.
+- **TIDAK boleh ada:** Keramaian pasar, lampion meriah, aula
+  megah. Jangan gambar kedai yang terang benderang seperti siang
+  hari.
+- **bg sementara di JSON:** `bg_village_dusk`.
+
+### `bg_cult_cave_night` — Gua Latihan Kultus (malam)
+
+- **Dipakai di:** ch2-demonic s3 (latihan pertama Jin), s7–s9
+  (duel melawan Mo dan terobosan ilmu iblis).
+- **Mood:** Terjepit + menguji. Gua adalah tempat ilmu iblis
+  ditempa — sempit, dingin, dan tidak ada jalan keluar selain
+  menjadi lebih kuat.
+- **Waktu:** Malam.
+- **Sumber cahaya:** Obor di dinding gua + kilat merah samar dari
+  ilmu yang sedang dilatih.
+- **Suhu warna:** Dingin — batu gelap, ungu gelap `#482060`,
+  dengan percikan merah crimson `#8C1428` dari ilmu iblis.
+- **Elemen WAJIB terlihat:** Dinding batu gua yang basah oleh
+  embun hitam, stalaktit, lantai batu yang retak oleh latihan,
+  obor-obor di dinding. Gua harus terasa SEMPIT — berbeda dari
+  aula kultus yang besar dan megah.
+- **TIDAK boleh ada:** Cahaya siang / jendela, patung iblis besar,
+  lilin hitam berderet seperti di aula, suasana pasar yang ramai.
+- bg sementara di JSON: `bg_cult_hall`.
+
+### `bg_demon_altar_night` — Altar Iblis (malam)
+
+- **Dipakai di:** ch2-demonic s14 (ritual altar); ch3-demonic
+  s1–s3, s6, s13–s14 (malam ritual, duel di depan altar, pilihan
+  akhir); ending-demonic e5–e8 (Heavenly Demon).
+- **Mood:** Sakral + mengancam. Altar adalah jantung kultus —
+  tempat ilmu iblis disembah, dan tempat Xue berencana
+  menghancurkannya.
+- **Waktu:** Tengah malam.
+- **Sumber cahaya:** Lilin hitam berderet + api hitam di atas
+  altar (api yang menyala gelap, bukan oranye terang).
+- **Suhu warna:** Hitam dominan + merah crimson `#8C1428` +
+  ungu gelap `#482060`. Api hitam harus terbaca sebagai api —
+  bukan sebagai asap atau lubang.
+- **Elemen WAJIB terlihat:** Altar batu hitam di tengah, patung
+  iblis di belakang altar, lilin hitam berderet, murid-murid
+  kultus berlutut dalam diam (siluet saja, tanpa wajah detail).
+  Altar harus terasa BESAR dan menekan — langit-langit hilang
+  dalam kegelapan.
+- **TIDAK boleh ada:** Cahaya siang / jendela terang, spanduk krem
+  aliansi, warna hangat cerah, suasana pasar yang ramai.
+- bg sementara di JSON: `bg_cult_hall`.
+### Tokoh baru Fase 2 — arahan portrait untuk AI3
+
+Enam tokoh baru butuh portrait gaya manhwa (2–3 ekspresi per tokoh,
+diusulkan — AI3 yang menentukan finalnya; di JSON Fase 2 portrait
+mereka masih `""`):
+
+| Tokoh | Portrait yang dibutuhkan (diusulkan) | Warna jubah |
+|---|---|---|
+| Tetua Wu | `serious` (utama), `neutral` | Bebas AI3 (biru gelap + emas disarankan) |
+| Kapten Wei | `serious` (utama), `neutral` | Biru Ortodoks `#3460A8` + aksen perak |
+| Tuan Qian | `serious`, `smile` (senyum saudagar) | Hitam / abu gelap + emas `#D4A017` |
+| Lao Chen | `neutral`, `smile` (tipis) | Warna teh / cokelat kusam (netral) |
+| Bai Gu | `serious` (utama — dingin mengawasi) | Hitam kultus |
+| A Zhu | `sad` (utama — takut dan bingung) | Gelap sederhana (pelayan kultus) |
+
+Detail penampilan lengkap tiap tokoh baru ada di
+`docs/02-characters.md` (bagian **Penampilan** masing-masing).
+
 ## 3. Identitas visual per alur
 
 Tiga alur harus langsung terasa beda di layar — dari palet, cahaya,
