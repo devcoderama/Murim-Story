@@ -1,8 +1,11 @@
 extends Control
 ## Root controller Murim Pixel Story (AI1/Lead).
-## Alur: Menu -> Pilih Alur -> Dialog/Pilihan -> Ending -> Galeri.
-## Cerita dibaca dari res://assets/story/ (BUKAN hardcode) via StoryLoader.
-## Save otomatis tiap scene (user://save.json) supaya "Lanjutkan" jalan.
+## Alur: Menu -> Dialog/Pilihan -> Ending -> Galeri. Alur (path) dipilih
+## DI DALAM cerita — pilihan akhir prolog (p14) — bukan di layar terpisah.
+## Engine menentukan alur + menerapkan bias saat pertama kali masuk bab
+## non-shared (lihat _show_scene). Cerita dibaca dari res://assets/story/
+## (BUKAN hardcode) via StoryLoader. Save otomatis tiap scene
+## (user://save.json) supaya "Lanjutkan" jalan.
 
 const STORY_DIR := "res://assets/story"
 const MANIFEST_PATH := "res://assets/manifest.json"
@@ -66,15 +69,12 @@ func _show_menu() -> void:
 
 
 func _on_new_game() -> void:
+	# Permainan baru langsung mulai dari prolog. Alur dipilih pemain di
+	# pilihan akhir prolog (di dalam cerita), bukan di layar Pilih Alur —
+	# layar itu dihapus dari alur karena akan memaksa pemain memilih dua
+	# kali (sekali di menu, sekali di cerita). Lihat _show_scene untuk
+	# penetapan alur + bias.
 	_state.reset()
-	var v := PathSelectView.new()
-	_show(v)
-	v.path_chosen.connect(_on_path_chosen)
-	v.back_to_menu.connect(_show_menu)
-
-
-func _on_path_chosen(p: String) -> void:
-	_state.apply_path_bias(p)
 	_state.started = true
 	_already_fallback = false
 	if not _loader.chapters.has("prologue"):
@@ -121,6 +121,16 @@ func _show_scene(file_id: String, scene_id: String) -> void:
 	_current_scene = scene
 	_state.current_file = file_id
 	_state.current_scene = scene_id
+	# Penetapan alur: saat pertama kali masuk bab non-shared (ch1-*),
+	# alur ditentukan dari field "path" bab itu dan bias alur diterapkan
+	# SEKALI (SCHEMA §4: Ortodoks +10 / Unortodoks 0 / Demonic -10).
+	# Dijaga state.path kosong supaya tidak diterapkan dua kali, dan
+	# tidak diterapkan lagi saat "Lanjutkan" (path sudah tersimpan).
+	if _state.path.is_empty():
+		var ch: Dictionary = _loader.chapters.get(file_id, {})
+		var ch_path := str(ch.get("path", "shared"))
+		if ch_path != "shared":
+			_state.apply_path_bias(ch_path)
 	_state.apply_set(scene.get("set", {}))
 	_state.save()
 

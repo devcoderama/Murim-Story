@@ -9,6 +9,10 @@ extends SceneTree
 ## tree); _process() frame pertama menjalankan tes integrasi main.gd —
 ## karena _ready() node baru hanya jalan setelah tree aktif, bukan saat
 ## _initialize().
+##
+## Alur yang diuji = alur sebenarnya: permainan baru mulai dari prolog,
+## alur dipilih di pilihan akhir prolog (data), engine menentukan alur +
+## menerapkan bias SEKALI saat masuk bab non-shared.
 
 var _failures: Array = []
 var _passes: int = 0
@@ -100,7 +104,7 @@ func _run_integration() -> void:
 	main_node._loader = floader
 	main_node._resolver.setup(floader.manifest)
 	main_node._state = GameState.new()
-	main_node._on_path_chosen("ortodoks")
+	main_node._on_new_game()
 	_check("main: mulai di prologue p1", main_node._current_scene.get("id") == "p1")
 	_check("main: dialog tampilkan teks p1", main_node._dialogue != null and main_node._dialogue._text_label.text.contains("DATA TES"))
 	main_node._on_advance()
@@ -115,6 +119,8 @@ func _run_integration() -> void:
 	_check("main: pilihan mustahil disembunyikan", btn_count == 1)
 	main_node._on_choice_selected(0)
 	_check("main: next lintas file ke ch1 s1", main_node._current_file == "ch1-ortodoks" and main_node._current_scene.get("id") == "s1")
+	_check("main: alur ditentukan dari bab (ortodoks)", main_node._state.path == "ortodoks")
+	_check("main: bias alur diterapkan sekali (+10)", main_node._state.align == 10)
 	_check("main: rel lian +10 dari set scene", main_node._state.rel.get("lian") == 10)
 	main_node._on_advance()
 	_check("main: scene s1x dilewati -> s2", main_node._current_scene.get("id") == "s2")
@@ -124,7 +130,7 @@ func _run_integration() -> void:
 
 	# --- 5. Jalur fallback (syarat ending tidak terpenuhi -> gugur) ---
 	main_node._state = GameState.new()
-	main_node._on_path_chosen("ortodoks")
+	main_node._on_new_game()
 	main_node._on_advance()
 	main_node._on_choice_selected(1)
 	_check("main: pilihan 1 -> p3 (karma -5)", main_node._current_scene.get("id") == "p3" and main_node._state.karma == -5)

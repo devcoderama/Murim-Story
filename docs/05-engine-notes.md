@@ -11,11 +11,11 @@ scripts/
   game_state.gd     — Karma/Align/flag/rel/progres + save/load (user://save.json)
   story_loader.gd   — muat + validasi JSON cerita (SCHEMA §6)
   asset_resolver.gd — id aset -> Texture2D (null bila belum ada; UI fallback)
-  main.gd           — controller: Menu -> Pilih Alur -> Dialog/Pilihan -> Ending -> Galeri
+  main.gd           — controller: Menu -> Dialog/Pilihan -> Ending -> Galeri
   ui/
     theme.gd            — warna + helper tombol/label/panel
     main_menu_view.gd   — Permainan Baru / Lanjutkan / Galeri Ending
-    path_select_view.gd — 3 kartu alur
+    path_select_view.gd — 3 kartu alur (TIDAK dipakai di Fase 1, lihat di bawah)
     dialogue_view.gd    — latar + potret + kotak dialog (ketuk untuk lanjut)
     choice_view.gd      — tombol pilihan (2–4)
     ending_view.gd      — layar ending
@@ -35,8 +35,16 @@ tools/
   belum ada (AI3 belum menyerahkan aset), loader memberi warning dan
   UI memakai fallback (warna latar / tanpa potret). Bila manifest ADA,
   semua id `bg`/`portrait` wajib terdaftar (validasi ketat).
-- **Path bias diterapkan engine** saat pemain memilih alur (Ortodoks
-  +10 / Unortodoks 0 / Demonic −10) — bukan oleh data cerita.
+- **Alur dipilih DI DALAM cerita** (pilihan akhir prolog, `next` lintas
+  file ke `ch1-<alur>:s1`) — bukan di layar Pilih Alur. Permainan Baru
+  langsung mulai dari prolog. `path_select_view.gd` tidak dipakai di
+  Fase 1 (dipertahankan untuk quick-start Fase 2, atau dihapus bila
+  tidak terpakai).
+- **Path bias diterapkan engine** saat pertama kali masuk bab
+  non-shared (Ortodoks +10 / Unortodoks 0 / Demonic −10) — bukan oleh
+  data cerita. Data cerita JANGAN menaruh `align` bias itu di `set`
+  pilihan akhir prolog (akan dobel). Dijaga `state.path` kosong supaya
+  bias hanya sekali, dan tidak diterapkan lagi saat "Lanjutkan".
 - **Scene `set` diterapkan saat scene dimasuki; `set` pilihan saat
   pilihan dipilih.** Scene yang syaratnya (`requires`) tidak terpenuhi
   dilewati ke `next` tanpa menerapkan `set`-nya. Pilihan yang syaratnya
@@ -61,11 +69,12 @@ HOME=/home/hatch ~/workspace/tools/godot/Godot_v4.4-stable_linux.x86_64 \
 godot --headless --path . --check-only --script scripts/main.gd
 ```
 
-Tes headless memakai `tools/test_fixture/` (2 file, 8 scene) dan
+Tes headless memakai `tools/test_fixture/` (2 file, 7 scene) dan
 menguji: loader + validasi, bias alur, `set`/`requires`, clamp,
 save/load roundtrip, resolver tanpa aset, alur main end-to-end
-(prolog → pilihan → lintas file → ending tercapai), filter pilihan
-mustahil, lewati scene, dan jalur fallback ending. Keluar 0 bila lolos.
+(prolog → pilihan → lintas file → ending tercapai), penetapan alur dari
+bab + bias sekali, filter pilihan mustahil, lewati scene, dan jalur
+fallback ending. Keluar 0 bila lolos (39 checks).
 
 ## Cara export APK (debug)
 

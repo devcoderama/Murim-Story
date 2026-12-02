@@ -134,6 +134,14 @@ Flag baru HANYA boleh ditambah lead (update daftar ini + beri tahu tim).
 `feng`, `pemimpin_aliansi`, `tuan_rubah`, `mei`, `dao`, `xue`, `mo`,
 `tetua_kultus`, `guru`.
 
+**Bias awal alur (diterapkan ENGINE, bukan data cerita).** Alur dipilih
+pemain di pilihan akhir prolog (di dalam cerita — pilihan `next`
+lintas file ke `ch1-<alur>:s1`). Saat engine pertama kali masuk bab
+non-shared (`ch1-*`), ia menetapkan alur dari field `path` bab itu dan
+menerapkan bias SEKALI: Ortodoks `align` +10, Unortodoks 0, Demonic
+−10. Data cerita JANGAN menaruh `align` bias itu di `set` pilihan
+akhir prolog — akan dobel.
+
 ## 4. Ending
 
 ```json
