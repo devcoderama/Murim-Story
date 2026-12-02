@@ -1,21 +1,29 @@
-# Panduan Gaya Visual — Murim Pixel Story (Fase 1)
+# Panduan Gaya Visual — Murim Pixel Story (Art Upgrade Manhwa)
 
 Dokumen ini milik AI3 (Agent Asset). Aturan penamaan + manifest tetap
 tunduk pada `SCHEMA.md` §5 — dokumen ini hanya menjelaskan **gaya** agar
-aset Fase 2 konsisten dengan Fase 1.
+aset konsisten. Sumber kebenaran gaya: `docs/06-art-direction-manhwa.md`
+dan `docs/07-visual-bible.md` (AI2). **Palet, ukuran, ID, dan path tidak
+berubah dari Fase 1** — yang berubah hanya gaya gambar: dari pixel art
+menjadi **manhwa / webtoon**.
 
-## 1. Gaya umum
+## 1. Gaya umum (manhwa)
 
-- **Pixel art Murim / wuxia**, konsisten dengan Murim-WorldBox 2D.
-  Bentuk disederhanakan jadi blok piksel besar, tanpa anti-aliasing,
-  tanpa gradasi halus di luar gradasi langit (vertikal, 2 warna).
-- Gambar digambar di kanvas kecil lalu diperbesar dengan
-  **NEAREST neighbour** (piksel tetap kotak, tidak blur).
+- **Manhwa / webtoon Murim**: clean ink line art, cel shading +
+  gradasi halus, rim light dramatis, rambut dan jubah mengalir.
+  Background memakai ink-wash + watercolor dengan kedalaman
+  foreground / midground / background.
+- **BUKAN pixel art**: tidak ada piksel kotak yang terlihat, tidak
+  ada `NEAREST`. Semua aset digambar ulang penuh ke gaya manhwa
+  (bukan upscale / filter dari aset pixel Fase 1).
+- Komposisi dan framing **sama seperti Fase 1** (aset pixel Fase 1
+  dipakai sebagai referensi komposisi, bukan sebagai sumber gambar).
 - Suasana: malam gelap + api / fajar hangat / aula megah. Kontras
   tinggi, siluet terbaca dari jauh di layar HP portrait.
+- **Tanpa teks dan tanpa watermark** di gambar apa pun.
 - Bahasa UI + komentar: Indonesia.
 
-## 2. Palet (dipakai di semua aset Fase 1)
+## 2. Palet (tidak berubah dari Fase 1)
 
 | Nama | Hex | Pakai untuk |
 |---|---|---|
@@ -43,7 +51,8 @@ aset Fase 2 konsisten dengan Fase 1.
 Warna sekte / alur (jangan tukar):
 
 - **Ortodoks** — biru + putih + emas. Han Jin biru `#3460A8`,
-  Feng biru gelap, Lian hijau jade.
+  Feng biru gelap, Lian hijau jade. Han Jin **tetap berjubah biru
+  di semua alur** (termasuk alur Demonic — ia orang luar di kultus).
 - **Unortodoks** — ungu + oranye rubah + teal. Tuan Rubah ungu
   `#60348C` + telinga rubah oranye, Mei teal.
 - **Demonic** — hitam + merah crimson + ungu gelap. Xue hitam/merah
@@ -55,78 +64,126 @@ Warna sekte / alur (jangan tukar):
 |---|---|---|
 | Background | **720×1280** (portrait, = viewport game) | RGB, opaque |
 | Portrait tokoh | **512×512** | RGBA, **transparan** di luar bust |
-| `ui_dialogue_box` | 680×200 | RGBA, kotak dialog gelap + bingkai emas |
-| `ui_choice_btn` | 600×110 | RGBA, tombol gelap + bingkai emas + panah `>` |
-| `ui_karma_icon` | 128×128 | RGBA transparan, yin-yang hitam/putih + ring emas |
-| `ui_path_ortodoks` | 256×256 | RGBA transparan, pedang + gunung |
-| `ui_path_unortodoks` | 256×256 | RGBA transparan, topi pengembara + koin |
-| `ui_path_demonic` | 256×256 | RGBA transparan, topeng iblis merah |
-| `ui_save_icon` | 128×128 | RGBA transparan, gulungan / kertas + emas |
+| `ui_dialogue_box` | 680×200 | RGBA, panel tinta gelap + bingkai emas + ornamen teratai emas di sudut, tengah kosong |
+| `ui_choice_btn` | 600×110 | RGBA, tombol tinta gelap + bingkai emas + chevron emas di kanan, tengah kosong |
+| `ui_karma_icon` | 128×128 | RGBA transparan, yin-yang hitam/putih + ring emas tipis |
+| `ui_path_ortodoks` | 256×256 | RGBA transparan, pedang emas + gunung berlapis + ring emas |
+| `ui_path_unortodoks` | 256×256 | RGBA transparan, kepala rubah oranye + aksen tinta ungu |
+| `ui_path_demonic` | 256×256 | RGBA transparan, teratai hitam + outline emas + ring emas |
+| `ui_save_icon` | 128×128 | RGBA transparan, gulungan + pita / segel emas |
 
-## 4. Cara membuat aset (Fase 1 — yang dipakai)
+## 4. Cara membuat aset (Art Upgrade — yang dipakai)
 
-Aset Fase 1 dibuat **programatik** (bukan AI image generation), supaya
-27 file konsisten persis: satu skrip Python + Pillow,
-`generate_assets.py` (disimpan di workspace AI3, bukan di repo).
+Aset manhwa dibuat dengan **image generation** (bukan programatik),
+lalu diproses dengan skrip Python + Pillow (`process.py` di workspace
+AI3, bukan di repo). Tidak ada gambar yang digambar ulang dengan tangan
+di atas hasil generate — hasil cacat di-generate ulang, bukan diperbaiki.
 
-- Background: kanvas **90×160**, digambar dengan fungsi per adegan
-  (gradasi langit → pegunungan lapis → bangunan/pohon → api/lampion/
-  kunang-kunang), lalu `resize(720, 1280, NEAREST)`.
-- Portrait: kanvas **64×64 transparan**, bust (bahu + leher + wajah),
-  lalu `resize(512, 512, NEAREST)`.
-  - Kepala: elips kulit, tengah `(32, 28)`, jari-jari ±13 piksel.
-  - Mata: blok hitam 4×3 piksel (netral/serius/marah/sedih), mata
-    tertutup melengkung untuk `smile`, mata merah untuk tokoh kultus.
-  - Alis + mulut membedakan ekspresi (lihat tabel §5).
-  - Rambut per tokoh (sanggul, panjang, tudung, telinga rubah, dsb.)
-    + 1 aksen khas (jepit emas Lian, ikat kepala merah Feng, bekas
-    luka Dao, janggut putih Guru).
-- UI: digambar langsung ukuran asli, `rounded_rectangle` gelap
-  `(18, 16, 28, alpha 235)` + outline emas 4 px + outline dalam
-  cokelat-emas 2 px + ornamen sudut emas.
-- Setiap adegan/tokoh pakai `random.Random(seed)` sendiri, jadi hasil
-  deterministik — jalankan ulang skrip = file yang sama.
+- **Background**: generate 1152×2048 (9:16), lalu `resize(720, 1280,
+  LANCZOS)`. RGB, opaque.
+- **Portrait**: generate 1600×1600 di atas latar **magenta solid
+  `#FF00FF`**, lalu hapus latar jadi transparan (lihat bawah),
+  lalu `resize(512, 512, LANCZOS)`. RGBA, bust kepala + bahu di
+  tengah, sudut alpha = 0.
+  - Ekspresi lain satu tokoh memakai portrait pertama tokoh itu
+    sebagai referensi wajah, supaya wajahnya identik — hanya
+    mata + alis + mulut yang berubah (lihat §5).
+- **UI emblem** (`ui_karma_icon`, `ui_path_*`, `ui_save_icon`):
+  generate 1600×1600 di atas latar magenta solid, hapus latar
+  (chroma-key + unspill, lihat bawah), crop ke bounding box,
+  pad jadi persegi, lalu resize ke ukuran §3.
+- **UI panel** (`ui_dialogue_box`, `ui_choice_btn`): generate di
+  atas latar putih, ubah putih jadi alpha (threshold luminansi
+  235 + feather), crop ke rasio target tanpa stretch, resize.
+- **Icon aplikasi**: generate 1600×1600, ubah putih jadi alpha,
+  resize 512×512 RGBA.
 
-## 5. Portrait — tokoh & ekspresi Fase 1
+### Hapus latar (background removal)
+
+- Portrait: **chroma-key magenta** — latar generator tidak
+  bit-exact (sudut ~`(252, 0, 248)`), jadi pakai jarak warna
+  dengan toleransi 70 + soft falloff, lalu **unspill** pada
+  piksel tepi: `E = (C − (1−a)·M) / a`, lalu **despill**
+  (piksel magenta di tepi diganti warna tetangga yang bersih),
+  lalu scale 0,94 di atas kanvas transparan supaya keempat
+  sudut transparan (jubah mencapai sudut bawah frame penuh).
+  **rembg (u2net) dicoba dan DITOLAK**: modelnya memakan rambut
+  terang (rambut putih Xue jadi abu tipis) dan menghilangkan
+  telinga rubah Tuan Rubah — chroma-key menjaga semua ciri khas.
+  Sisa rona magenta tipis di ujung rambut terbaca sebagai rim
+  light dramatis, sesuai §1.
+- UI emblem: **chroma-key magenta** yang sama (toleransi 70 +
+  soft falloff + unspill).
+- Verifikasi: sudut portrait alpha = 0, tidak ada sisa magenta
+  di tepi rambut / jubah, emblem UI tidak kehilangan warna
+  (ungu rubah, emas, crimson tetap utuh).
+
+### Budget ukuran file
+
+- Tiap PNG **< 1 MB**, total art **< 25 MB**.
+- Background RGB 720×1280 polos biasanya 0,97–1,52 MB — bila
+  melebihi budget: `MedianFilter(3)` + quantize adaptif 256 warna
+  (Floyd-Steinberg dither), disimpan kembali sebagai **RGB**
+  (piksel sama dengan versi palet, hanya mode yang RGB).
+- Portrait 512×512 RGBA dan UI kecil jauh di bawah budget tanpa
+  quantize.
+
+## 5. Portrait — tokoh & ekspresi (ikut Visual Bible §4–§5)
+
+Satu tokoh = satu warna jubah + satu ciri khas yang sama di **semua**
+ekspresinya. Hanya mata + alis + mulut (+ garis wajah tipis) yang
+berubah antar ekspresi. Wajah, rambut, dan jubah identik.
 
 | ID | Tokoh | Jubah | Ciri khas |
 |---|---|---|---|
 | `char_hanjin_neutral` | Han Jin, 17 th, murid Sekte Pedang Awan | biru | sanggul + pin emas |
-| `char_hanjin_angry` | Han Jin | biru | alis miring ke dalam, mulut datar |
-| `char_hanjin_sad` | Han Jin | biru | alis naik ke dalam, mulut melengkung ke bawah |
-| `char_hanjin_serious` | Han Jin | biru | sanggul + pin emas, alis datar |
-| `char_hanjin_smile` | Han Jin | biru | sanggul + pin emas, mata tertutup senyum |
-| `char_guru_old` | Guru (sekarat di prolog) | cokelat | rambut + janggut putih |
-| `char_lian_smile` | Lian, kakak seperguruan | jade | rambut panjang + jepit emas, mata tertutup senyum |
+| `char_hanjin_angry` | Han Jin | biru | alis miring tajam ke dalam, mata menyipit, mulut datar |
+| `char_hanjin_sad` | Han Jin | biru | alis naik ke dalam, mata berkaca menunduk, mulut melengkung ke bawah |
+| `char_hanjin_serious` | Han Jin | biru | alis datar tegas, tatapan lurus ke penonton |
+| `char_hanjin_smile` | Han Jin | biru | senyum lega / kemenangan, mata tersenyum |
+| `char_guru_old` | Guru (sekarat di prolog) | cokelat | rambut + janggut putih, kerut halus — `old` adalah penanda usia, bukan emosi |
+| `char_lian_smile` | Lian, kakak seperguruan | jade | rambut panjang + jepit emas, senyum hangat tulus (mata melengkung) |
 | `char_lian_neutral` | Lian | jade | sama, mata terbuka |
-| `char_lian_serious` | Lian | jade | rambut panjang + jepit emas, alis datar |
-| `char_feng_serious` | Feng, rival | biru gelap | ikat kepala merah |
-| `char_tuan_rubah_smile` | Tuan Rubah, makelar | ungu | telinga rubah oranye |
+| `char_lian_serious` | Lian | jade | rambut panjang + jepit emas, alis datar, tatapan memperingatkan |
+| `char_feng_serious` | Feng, rival | biru gelap | ikat kepala merah, alis cenderung terangkat / menantang |
+| `char_tuan_rubah_smile` | Tuan Rubah, makelar | ungu | telinga rubah oranye, senyum licik / jenaka yang tidak pernah sepenuhnya jujur |
 | `char_mei_neutral` | Mei, pengembara | teal | sanggul + pin emas |
-| `char_mei_smile` | Mei | teal | sanggul + pin emas, mata tertutup senyum |
-| `char_dao_serious` | Dao, target jadi kawan | abu gelap | bekas luka di pipi |
-| `char_xue_neutral` | Xue, nona muda kultus | hitam | rambut putih panjang + mata merah |
-| `char_xue_smile` | Xue | hitam | rambut putih panjang + mata merah, mata tertutup senyum tipis |
-| `char_xue_sad` | Xue | hitam | rambut putih panjang + mata merah, alis naik ke dalam |
-| `char_mo_angry` | Mo, rival kultus | hitam | rambut spike + mata merah |
-| `char_pemimpin_aliansi_serious` | Pemimpin Aliansi | biru + emas | ikat kepala emas, janggut pendek |
-| `char_tetua_kultus_serious` | Tetua Kultus | ungu gelap | tudung |
+| `char_mei_smile` | Mei | teal | sanggul + pin emas, senyum geli / terharu yang ringan, bukan senyum lebar |
+| `char_dao_serious` | Dao, target jadi kawan | abu gelap | bekas luka di pipi, tatapan waspada |
+| `char_xue_neutral` | Xue, nona muda kultus | hitam | rambut putih panjang + mata merah, wajah dingin |
+| `char_xue_smile` | Xue | hitam | rambut putih panjang + mata merah, senyum **tipis** dan singkat — bukan senyum lebar |
+| `char_xue_sad` | Xue | hitam | rambut putih panjang + mata merah, alis naik ke dalam, mata memohon |
+| `char_mo_angry` | Mo, rival kultus | hitam | rambut spike + mata merah (harus tetap terbaca), alis miring tajam |
+| `char_pemimpin_aliansi_serious` | Pemimpin Aliansi | biru + emas | ikat kepala emas, janggut pendek (bukan panjang seperti Guru) |
+| `char_tetua_kultus_serious` | Tetua Kultus | ungu gelap | tudung (wajah sebagian tertutup, mata tetap terbaca) — `old` TIDAK dipakai untuknya |
 
-Ekspresi yang diizinkan (SCHEMA §5): `neutral`, `smile`, `angry`,
-`sad`, `serious`, `shocked`, `old` (khusus penanda usia).
+Aturan ekspresi (Visual Bible §4):
 
-## 6. Background — adegan Fase 1
+- `neutral`: mata terbuka, alis datar rileks, mulut tertutup lurus.
+- `smile` berbeda tiap tokoh (lihat tabel di atas) — tidak ada
+  senyum lebar bergigi di Fase 1.
+- `angry`: alis miring tajam ke dalam, mata menyipit tajam, mulut
+  datar tegang (bukan berteriak), garis dahi.
+- `sad`: alis naik ke dalam, mata menunduk / berkaca (tanpa air
+  mata mengalir), mulut melengkung ke bawah.
+- `serious`: alis datar tegas, tatapan lurus ke penonton, mulut
+  tertutup rapat, ketegangan dingin.
+- `shocked`: **tidak ada di Fase 1** (0 scene memakai) — jangan
+  digambar.
+- `old`: **bukan emosi** — penanda usia, hanya untuk Guru.
+
+## 6. Background — adegan Fase 1 (gaya manhwa, komposisi sama)
 
 | ID | Adegan |
 |---|---|
-| `bg_sect_burn_night` | Sekte terbakar malam hari, api + bara + bulan |
-| `bg_mountain_dawn` | Pegunungan fajar, matahari, pinus, kabut lembah |
-| `bg_alliance_hall` | Aula aliansi: pilar merah, spanduk krem, singgasana emas |
-| `bg_cult_hall` | Aula kultus: ungu gelap, patung iblis, lilin merah |
-| `bg_market_day` | Pasar siang: kios warna-warni, lampion, rumah |
-| `bg_forest_night` | Hutan malam: bulan, kunang-kunang, pinus gelap |
+| `bg_sect_burn_night` | Sekte terbakar malam hari, api + bara + bulan pucat di balik asap |
+| `bg_mountain_dawn` | Pegunungan fajar berlapis, pinus, kabut lembah, reruntuhan hitam di foreground (prolog) |
+| `bg_alliance_hall` | Aula aliansi paling terang: pilar merah, spanduk krem, singgasana emas, lantai kayu |
+| `bg_cult_hall` | Aula kultus: patung iblis, deret lilin merah, dupa, ungu + crimson, siluet murid tanpa wajah detail, tanpa cahaya siang |
+| `bg_market_day` | Pasar siang: kios warna-warni, kerumunan siluet, tepi gang — tidak pernah kosong |
+| `bg_forest_night` | Hutan malam: pinus gelap berlapis, bulan, kunang-kunang |
 | `bg_village_dusk` | Desa senja: rumah + asap cerobong, sungai, lampion |
-| `bg_title` | Latar judul: pegunungan fajar berkabut, siluet Sekte Pedang Awan di puncak, teratai hitam samar; tengah gelap untuk judul + tombol menu |
+| `bg_title` | Latar judul: pegunungan fajar berkabut, siluet Sekte Pedang Awan di puncak, teratai hitam samar di langit; tengah gelap untuk judul + tombol menu |
 
 ## 7. Aturan membuat aset lanjutan (Fase 2)
 
@@ -137,21 +194,24 @@ Ekspresi yang diizinkan (SCHEMA §5): `neutral`, `smile`, `angry`,
 3. Background selalu 720×1280, portrait selalu 512×512 transparan.
 4. Satu tokoh = satu warna jubah + satu ciri khas yang sama di semua
    ekspresinya (jangan ganti warna jubah antar ekspresi).
-5. Ekspresi baru hanya dari daftar SCHEMA §5.
+5. Ekspresi baru hanya dari daftar SCHEMA §5, dan ikuti panduan
+   ekspresi `docs/07-visual-bible.md` §4 (arti senyum tiap tokoh,
+   `old` hanya untuk Guru, `shocked` tidak dipakai di Fase 1).
 6. **Daftarkan di `assets/manifest.json`** — semua file di
    `assets/art/` harus terdaftar, semua id di JSON cerita harus ada
    di manifest. File tanpa entri manifest = id yatim.
 7. Validasi sebelum commit: cek dimensi (`PIL.Image.size`),
    portrait transparan (sudut alpha = 0), `python3 -m json.tool
-   assets/manifest.json`, dan pastikan tidak ada id yatim.
+   assets/manifest.json`, tiap PNG < 1 MB, total art < 25 MB,
+   dan pastikan tidak ada id yatim.
 8. Jangan commit APK/binary ke git. PNG aset adalah satu-satunya
    biner yang diizinkan di repo ini.
 
 ## 8. Ikon aplikasi — `icon.png` (root proyek, bukan di `assets/`)
 
-- Ukuran **512×512**, RGBA, persegi. Emblem pixel art: **pedang tegak
-  emas + teratai hitam** (kelopak gelap dengan outline emas) di atas
-  latar gelap tinta `#101020` + bingkai emas.
+- Ukuran **512×512**, RGBA, persegi. Emblem manhwa: **pedang tegak
+  emas di atas teratai hitam** (kelopak gelap dengan outline emas)
+  di atas latar tinta gelap `#101020`, sudut membulat transparan.
 - **Tanpa teks** — tidak terbaca di ukuran kecil. Siluet harus tetap
   terbaca saat diperkecil ke 48×48 (ikon di HP): pedang emas vertikal
   di tengah + teratai hitam di dasar.
