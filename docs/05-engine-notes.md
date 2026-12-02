@@ -57,11 +57,22 @@ tools/
   pilihan dipilih.** Scene yang syaratnya (`requires`) tidak terpenuhi
   dilewati ke `next` tanpa menerapkan `set`-nya. Pilihan yang syaratnya
   tidak terpenuhi disembunyikan.
-- **Ending fallback (SCHEMA §4).** Bila syarat ending tidak terpenuhi,
-  engine mencari scene ending fallback alur itu (Ortodoks `gugur`,
-  Unortodoks `dikhianati`, Demonic `hancur`) **di file yang sama** dan
-  menampilkan scene itu. Bila datanya belum ada (Fase 2), engine
-  menampilkan ending yang tercapai dan menulis warning ke log.
+- **Resolusi ending (SCHEMA §4, perbaikan Lead 2 Des).** Tiap file
+  ending punya 3 ending (priority 1 terbaik, 2 tengah, 3 fallback)
+  dan pemain masuk lewat awal rantai terbaik (mis. e5). Saat MASUK
+  file ending, engine mengevaluasi ketiga ending menurut priority dan
+  melompat ke awal rantai adegan penutup ending yang syaratnya
+  terpenuhi — pemain hanya melihat adegan penutup ending yang ia
+  dapatkan. Aturan LAMA (syarat gagal -> langsung loncat ke scene
+  ending fallback) DICABUT: itu membuat ending tengah tak tercapai
+  dan adegan penutup fallback (e9–e11) tak pernah dimainkan.
+  `_enter_ending` kini hanya jaring pengaman: bila state berubah di
+  dalam rantai penutup (pilihan adegan penutup mengubah karma/align/
+  rel) sehingga syarat ending gagal, engine resolve ulang menurut
+  priority dan memainkan rantai berikutnya yang lolos. Helper baru
+  di loader: `is_ending_file`, `get_ending_nodes`,
+  `get_ending_chain_start` (telusur mundur lewat `next` dalam file).
+  Tes: `tools/test_engine.gd` §6 (resolusi 3 arah + integrasi).
 - **Layout + input (perbaikan 2 Des 09:21, laporan HP Rams).** Tiga bug
   punya SATU akar: `Control.set_anchors_preset()` MEMPERTAHANKAN rect
   saat ini — bila dipanggil saat kontrol masih 0×0 (baru dibuat, di
