@@ -103,6 +103,7 @@ Aset Fase 1 dibuat **programatik** (bukan AI image generation), supaya
 | `char_dao_serious` | Dao, target jadi kawan | abu gelap | bekas luka di pipi |
 | `char_xue_neutral` | Xue, nona muda kultus | hitam | rambut putih panjang + mata merah |
 | `char_mo_angry` | Mo, rival kultus | hitam | rambut spike + mata merah |
+| `char_pemimpin_aliansi_serious` | Pemimpin Aliansi | biru + emas | ikat kepala emas, janggut pendek |
 | `char_tetua_kultus_serious` | Tetua Kultus | ungu gelap | tudung |
 
 Ekspresi yang diizinkan (SCHEMA §5): `neutral`, `smile`, `angry`,
