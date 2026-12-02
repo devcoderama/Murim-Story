@@ -61,6 +61,7 @@ func _show_menu() -> void:
 	elif not _loader.errors.is_empty():
 		warn = "Data cerita bermasalah (%d error) — lihat log." % _loader.errors.size()
 	var v := MainMenuView.new()
+	v.title_bg = _resolver.resolve_bg("bg_title")
 	_show(v)
 	v.setup(GameState.save_exists(), warn)
 	v.new_game.connect(_on_new_game)

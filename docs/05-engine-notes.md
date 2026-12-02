@@ -35,6 +35,14 @@ tools/
   belum ada (AI3 belum menyerahkan aset), loader memberi warning dan
   UI memakai fallback (warna latar / tanpa potret). Bila manifest ADA,
   semua id `bg`/`portrait` wajib terdaftar (validasi ketat).
+- **Latar judul + ikon (AI3 Fix 03, Lead yang memasang).** Menu utama
+  memakai `bg_title` (dari manifest, via `AssetResolver.resolve_bg`)
+  sebagai latar, dengan bayangan gelap 0.35 di atasnya supaya teks
+  tetap terbaca; bila `bg_title` tidak ada, menu kembali ke warna
+  polos. `main.gd` mengisi `MainMenuView.title_bg` SEBELUM `_show()`
+  (supaya `_ready()` melihatnya). Ikon aplikasi `icon.png` (root
+  proyek, BUKAN di manifest) dipasang di `project.godot`
+  (`config/icon`); export Android memakainya sebagai ikon APK.
 - **Alur dipilih DI DALAM cerita** (pilihan akhir prolog, `next` lintas
   file ke `ch1-<alur>:s1`) — bukan di layar Pilih Alur. Permainan Baru
   langsung mulai dari prolog. `path_select_view.gd` tidak dipakai di

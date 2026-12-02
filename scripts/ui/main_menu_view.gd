@@ -9,13 +9,30 @@ signal open_gallery
 var _continue_btn: Button
 var _warn_label: Label
 
+## Latar judul (bg_title dari manifest, diisi main.gd sebelum _ready).
+## Bila null (aset hilang), menu memakai warna latar polos seperti dulu.
+var title_bg: Texture2D = null
+
 
 func _ready() -> void:
 	UiTheme.full_rect(self)
-	var bg := ColorRect.new()
-	bg.color = UiTheme.COL_BG
-	UiTheme.full_rect(bg)
-	add_child(bg)
+	if title_bg != null:
+		var tex := TextureRect.new()
+		tex.texture = title_bg
+		tex.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		tex.stretch_mode = TextureRect.STRETCH_SCALE
+		UiTheme.full_rect(tex)
+		add_child(tex)
+		# Bayangan gelap supaya judul + tombol tetap terbaca di atas gambar.
+		var shade := ColorRect.new()
+		shade.color = Color(0, 0, 0, 0.35)
+		UiTheme.full_rect(shade)
+		add_child(shade)
+	else:
+		var bg := ColorRect.new()
+		bg.color = UiTheme.COL_BG
+		UiTheme.full_rect(bg)
+		add_child(bg)
 
 	var vbox := VBoxContainer.new()
 	vbox.set_anchors_preset(Control.PRESET_CENTER)
