@@ -62,8 +62,50 @@ tools/
   Unortodoks `dikhianati`, Demonic `hancur`) **di file yang sama** dan
   menampilkan scene itu. Bila datanya belum ada (Fase 2), engine
   menampilkan ending yang tercapai dan menulis warning ke log.
-- **Save otomatis** tiap kali masuk scene + tiap ending terbuka.
-  Format: JSON `user://save.json` (lihat `GameState.to_dict()`).
+- **Layout + input (perbaikan 2 Des 09:21, laporan HP Rams).** Tiga bug
+  punya SATU akar: `Control.set_anchors_preset()` MEMPERTAHANKAN rect
+  saat ini — bila dipanggil saat kontrol masih 0×0 (baru dibuat, di
+  `_ready`), offset dihitung supaya rect TETAP 0×0. Akibatnya semua view
+  0×0 (latar tidak tampil, menu menempel di atas, panel dialog menciut
+  ke lebar minimum sehingga teks satu kata per baris). Perbaikan:
+  `UiTheme.full_rect()` kini set anchor + offset secara eksplisit
+  (bukan via preset); VBox yang harus di tengah memakai
+  `CenterContainer` (bukan `PRESET_CENTER` pada VBox); posisi potret +
+  HUD dialog memakai offset eksplisit terhadap anchor (bukan `position`
+  hardcode 1280/720 — position yang dihitung saat parent masih 0×0
+  bergeser sejauh ukuran viewport begitu view mengembang).
+  Panel dialog 340px (bukan 300 — isi butuh ~335px) + `grow_vertical
+  = END` (bila konten lebih panjang, panel tumbuh ke ATAS, ujung bawah
+  tetap di layar).
+- **Ketuk untuk lanjut (bug yang sama).** Kontrol non-interaktif yang
+  menutupi layar HARUS `mouse_filter = IGNORE`, kalau tidak mereka
+  menelan ketuk sebelum sampai ke `gui_input` view: `ColorRect` latar
+  full-layar + panel dialog + label di dalamnya. Tombol (Menu / pilihan)
+  tetap STOP. Satu ketuk di layar sentuh menghasilkan DUA event
+  (sentuh + klik mouse hasil emulasi) — `DialogueView` mengabaikan
+  event kedua dalam 120 mdtk. Dan `DialogueView` + `ChoiceView`
+  DIPAKAI ULANG (bukan dibuat baru tiap scene): membuat baru tiap
+  scene + `queue_free` (tertunda sampai akhir frame) meninggalkan DUA
+  view di tree dalam satu frame, keduanya menerima input, sehingga
+  satu ketuk melompat 2 scene dan penjaga anti-dobel tidak bekerja
+  (tiap advance memakai instance baru). `ChoiceView.show_choices`
+  memakai `remove_child` + `queue_free` supaya tombol lama langsung
+  hilang dari hitungan anak.
+- **Tes layout headless (`tools/test_layout.gd`).** Memeriksa
+  posisi/ukuran view dengan data cerita ASLI (bukan fixture): menu di
+  tengah + latar isi layar, panel dialog di bawah + lebar penuh, teks
+  lebar, potret + HUD di tempatnya, dan ketuk ASLI lewat
+  `Input.parse_input_event` (tengah layar DAN di atas panel) benar-benar
+  memajukan scene. Catatan: posisi event memakai koordinat JENDELA
+  (headless: 64×64), bukan kanvas — tes mengonversi lewat skala
+  jendela→kanvas; dan jeda antar ketuk memakai `OS.delay_msec(200)`
+  (waktu dinding, bukan frame — headless tanpa vsync).
+
+```bash
+# Tes layout headless (23 checks):
+HOME=/home/hatch ~/workspace/tools/godot/Godot_v4.4-stable_linux.x86_64 \
+  --headless --path . -s tools/test_layout.gd
+```
 
 ## Cara menguji
 
@@ -93,7 +135,8 @@ HOME=/home/hatch PATH=~/workspace/android-build/jdk-17/bin:$PATH \
 ```
 
 Preset: `export_presets.cfg` — package `com.devcoderama.murimstory`,
-versionName `0.1.0-fase1`, versionCode 1. APK debug memakai keystore
-debug VM (bukan keystore rilis SubSenpai). Verifikasi seperti biasa:
+versionName `0.1.0-fase1`, versionCode 2 (vc1 = build pertama 2 Des
+09:17, vc2 = perbaikan layout + ketuk 2 Des 09:21). APK debug memakai
+keystore debug VM (bukan keystore rilis SubSenpai). Verifikasi seperti biasa:
 `apksigner verify --print-certs` + `aapt dump badging` + cek log export
 bebas `SCRIPT ERROR|Parse Error|Failed to load`.

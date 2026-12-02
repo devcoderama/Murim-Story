@@ -44,13 +44,35 @@ func _show(view: Control) -> void:
 
 
 func _clear_game_views() -> void:
+	# DialogueView + ChoiceView DIPAKAI ULANG (bukan dibuat baru tiap
+	# scene): membuat baru tiap scene + queue_free (tertunda sampai akhir
+	# frame) meninggalkan DUA view di tree dalam satu frame — keduanya
+	# menerima gui_input sehingga satu ketuk melompat 2 scene, dan
+	# penjaga anti-dobel di DialogueView tidak bekerja karena tiap
+	# advance memakai instance baru (bug 2 Des 09:21). Di sini cukup
+	# disembunyikan; _ensure_* membuat instance-nya sekali saja.
 	if _dialogue != null:
-		_dialogue.queue_free()
-		_dialogue = null
+		_dialogue.visible = false
 	if _choices != null:
-		_choices.queue_free()
-		_choices = null
+		_choices.visible = false
 	_showing_choices = false
+
+
+func _ensure_dialogue() -> void:
+	if _dialogue != null:
+		return
+	_dialogue = DialogueView.new()
+	_dialogue.advance_requested.connect(_on_advance)
+	_dialogue.back_to_menu.connect(_show_menu)
+	add_child(_dialogue)
+
+
+func _ensure_choices() -> void:
+	if _choices != null:
+		return
+	_choices = ChoiceView.new()
+	_choices.choice_selected.connect(_on_choice_selected)
+	add_child(_choices)
 
 
 func _show_menu() -> void:
@@ -139,16 +161,14 @@ func _show_scene(file_id: String, scene_id: String) -> void:
 	if _view != null:
 		_view.queue_free()
 		_view = null
-	_dialogue = DialogueView.new()
-	add_child(_dialogue)
+	_ensure_dialogue()
+	_dialogue.visible = true
 	_dialogue.show_scene(
 		scene,
 		_resolver.resolve_bg(str(scene.get("bg", ""))),
 		_resolver.resolve_portrait(str(scene.get("portrait", ""))),
 		_state
 	)
-	_dialogue.advance_requested.connect(_on_advance)
-	_dialogue.back_to_menu.connect(_show_menu)
 
 	if scene.has("choices"):
 		var visible: Array = []
@@ -165,10 +185,9 @@ func _show_scene(file_id: String, scene_id: String) -> void:
 				_show_info("Semua pilihan tersembunyi (syarat tidak terpenuhi).")
 			return
 		_showing_choices = true
-		_choices = ChoiceView.new()
-		add_child(_choices)
+		_ensure_choices()
+		_choices.visible = true
 		_choices.show_choices(visible)
-		_choices.choice_selected.connect(_on_choice_selected)
 
 
 func _on_advance() -> void:
@@ -239,11 +258,16 @@ func _show_info(text: String) -> void:
 	var panel := PanelContainer.new()
 	UiTheme.full_rect(panel)
 	panel.add_theme_stylebox_override("panel", UiTheme.panel_style())
+	# CenterContainer (bukan PRESET_CENTER pada VBox): preset itu
+	# mempertahankan rect 0x0 saat dipanggil sebelum anak ditambah,
+	# sehingga konten menempel di atas layar (bug 2 Des 09:21).
+	var center := CenterContainer.new()
+	UiTheme.full_rect(center)
+	panel.add_child(center)
 	var vbox := VBoxContainer.new()
-	vbox.set_anchors_preset(Control.PRESET_CENTER)
 	vbox.custom_minimum_size = Vector2(560, 0)
 	vbox.add_theme_constant_override("separation", 16)
-	panel.add_child(vbox)
+	center.add_child(vbox)
 	var label := UiTheme.make_label(text, 24, UiTheme.COL_TEXT)
 	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER

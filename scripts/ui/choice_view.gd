@@ -22,7 +22,12 @@ func _ready() -> void:
 
 func show_choices(choices: Array) -> void:
 	# choices: Array of {"index": int, "text": String} (index = posisi asli).
+	# remove_child + queue_free (bukan queue_free saja): tombol lama
+	# harus langsung hilang dari hitungan anak — bila hanya di-queue,
+	# ChoiceView yang dipakai ulang menghitung tombol lama + baru
+	# (regresi tes engine: pilihan mustahil "tidak tersembunyi").
 	for child in _vbox.get_children():
+		_vbox.remove_child(child)
 		child.queue_free()
 	for c in choices:
 		var btn := UiTheme.make_button(str(c["text"]), 24)

@@ -59,4 +59,17 @@ static func make_label(text: String, font_size: int, color: Color = COL_TEXT) ->
 
 
 static func full_rect(c: Control) -> void:
-	c.set_anchors_preset(Control.PRESET_FULL_RECT)
+	# JANGAN pakai set_anchors_preset(PRESET_FULL_RECT) di sini: preset
+	# itu MEMPERTAHANKAN rect saat ini — bila kontrol masih 0x0 (baru
+	# dibuat, _ready), offset-nya dihitung supaya rect tetap 0x0 dan
+	# kontrol TIDAK PERNAH mengisi layar (penyebab bug 2 Des 09:21:
+	# semua view 0x0, latar tidak tampil, panel dialog menciut).
+	# Set anchor + offset secara eksplisit supaya selalu isi parent.
+	c.anchor_left = 0.0
+	c.anchor_top = 0.0
+	c.anchor_right = 1.0
+	c.anchor_bottom = 1.0
+	c.offset_left = 0.0
+	c.offset_top = 0.0
+	c.offset_right = 0.0
+	c.offset_bottom = 0.0
