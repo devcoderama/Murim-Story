@@ -90,6 +90,82 @@ Ending (3):
   menampilkan judul, teks penutup, dan daftar ending yang sudah dibuka
   (galeri ending).
 
+## Bab 2–3 (Fase 2)
+
+Bab 2–3 melanjutkan tiap alur dari akhir Bab 1 (s14). Akhir Bab 1 kini
+mengarah ke Bab 2 (`ch2-<alur>:s1`); akhir Bab 2 ke Bab 3; akhir Bab 3
+ke file ending alur itu. Jin berubah di tiap bab: balas dendam (Bab 1)
+→ mengungkap kebenaran (Bab 2) → melindungi orang yang ia sayangi
+dan memilih jalan akhirnya (Bab 3).
+
+### Kebenaran dalang — tiga sisi satu skema
+
+Tiap alur mengungkap sisi berbeda dari dalang yang sama (hukum desain
+tetap berlaku — kebenaran berbeda tiap alur). Gambaran lengkapnya
+hanya terlihat bila ketiga alur dimainkan: **Tetua Wu** (tetua
+pengkhianat aliansi) memerintahkan pembantaian demi rahasia ilmu
+pedang + kedudukan; **Tuan Qian** (saudagar kota) membayar pasukan
+bertopeng demi jalur dagang gunung; **Tetua Kultus** membiarkannya
+terjadi karena sekte yang hancur melahirkan murid baru untuk kultus.
+Satu skema, tiga wajah — tiap alur hanya melihat wajahnya sendiri.
+
+### Alur 1 — Ortodoks, Bab 2: "Bayang di Balik Aula"
+
+Jin tetap di aliansi dan menyelidiki bukti kedua (catatan gudang +
+segel Tetua Wu) bersama Lian. **Kapten Wei** (kapten penjaga, sekutu
+baru) membantunya masuk arsip + gudang; **Tetua Wu** (antagonis)
+mengancam lewat Feng dan agen bertopeng. Lian menemukan bukti kedua
+dan menyatakan tidak takut lagi. Jin menerobos batas ilmu pedangnya
+di lapangan latihan fajar. Bab 2 berakhir dengan keputusan meminta
+sidang di hadapan seluruh aliansi.
+
+### Alur 1 — Ortodoks, Bab 3: "Sidang di Aula Aliansi"
+
+Sidang di aula: Jin membuka bukti, Kapten Wei bersaksi, Feng mengaku
+dipaksa Wu, dan **Lian membuat keputusan besarnya** — bersaksi meski
+taruhannya nyawa. Wu mengaku menjual sekte demi rahasia ilmu pedang +
+kedudukan. Jin menentukan hukuman Wu (hukum / ampuni / bunuh) dan
+menerima tawaran kursi kepemimpinan — atau menolaknya. Pilihan akhir
+mengarah ke file ending.
+
+### Alur 2 — Unortodoks, Bab 2: "Harga Kabar"
+
+Jin bekerja untuk Rubah di kota; **Lao Chen** (pemilik kedai teh,
+informan baru) memberi petunjuk dan tempat bersembunyi. Mei menemukan
+jejak pengembara yang menghilang; Dao menyerahkan kabar tentang
+pasukan bertopeng. **Tuan Qian** (antagonis) terasa lewat anak buahnya
+yang membeli topeng dan lewat lelang pasar gelap. Jin belajar pedang
+di bawah bulan dan memilih harga apa yang sanggup ia bayar. Bab 2
+berakhir di depan lelang pasar gelap.
+
+### Alur 2 — Unortodoks, Bab 3: "Lelang Pasar Gelap"
+
+Lelang pasar gelap: Dao menyerahkan kabar — nama yang tertulis adalah
+Tuan Qian, si pembayar pasukan bertopeng. **Mei membuat keputusan
+besarnya** — tinggal bersama Jin atas pilihannya sendiri, bukan karena
+Jin yang memutuskan untuknya. Jin membongkar pembayaran Qian di depan
+seluruh pasar gelap dan memilih: mengambil alih jaringan Qian, atau
+menghancurkannya. Pilihan akhir mengarah ke file ending.
+
+### Alur 3 — Demonic, Bab 2: "Gua Latihan Kultus"
+
+Jin berlatih di kultus; urat hitam di tangannya naik. **Bai Gu**
+(murid senior, tangan kanan Tetua) mengawasi dan mengujinya;
+**A Zhu** (pelayan muda, korban ilmu iblis) menunjukkan harga ilmu
+itu dari sisi korban. Xue memperingatkan Jin soal urat hitam dan
+menceritakan ibunya yang dimakan ilmu. Mo menantang duel; Tetua
+memberi ujian. Jin memilih di tiap latihan: menerima ilmu iblis, atau
+menahan diri. Bab 2 berakhir di depan Altar Iblis.
+
+### Alur 3 — Demonic, Bab 3: "Altar Iblis"
+
+Malam ritual altar: Tetua mengaku tahu siapa dalang dan membiarkannya
+— nama yang terungkap adalah **Tetua Wu**. **Xue membuat keputusan
+besarnya** — menghancurkan altar meski harus melawan Tetua dan
+kehilangan tempatnya di kultus. Jin menghadapi cermin dirinya sendiri:
+naik sebagai Heavenly Demon, atau berbalik melawan kultus. Pilihan
+akhir mengarah ke file ending.
+
 ## Fase 1 (slice playable)
 
 - Engine (Lead/Ember): dialog + pilihan + Karma/Alignment + save/load

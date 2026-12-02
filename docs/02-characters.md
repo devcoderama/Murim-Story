@@ -18,11 +18,22 @@ jadi ia tidak punya `id rel` (tidak ada hubungan dengan diri sendiri).
 | Xue | `xue` | Demonic | Nona Muda Kultus Iblis |
 | Mo | `mo` | Demonic | Rival Jin sesama murid kultus |
 | Tetua Kultus | `tetua_kultus` | Demonic | Tetua Kultus Iblis |
+| Tetua Wu | `tetua_wu` (diusulkan) | Ortodoks | Tetua pengkhianat aliansi, antagonis |
+| Kapten Wei | `kapten_wei` (diusulkan) | Ortodoks | Kapten penjaga aliansi, sekutu Jin |
+| Tuan Qian | `tuan_qian` (diusulkan) | Unortodoks | Saudagar pendana pasukan bertopeng, antagonis |
+| Lao Chen | `lao_chen` (diusulkan) | Unortodoks | Pemilik kedai teh, informan kota |
+| Bai Gu | `bai_gu` (diusulkan) | Demonic | Murid senior kultus, tangan kanan Tetua |
+| A Zhu | `a_zhu` (diusulkan) | Demonic | Pelayan kultus, korban ilmu iblis |
 
 Catatan: tiga penawar jalan di prolog — utusan Aliansi, pengembara
 abu-abu, perekrut Kultus dalam `docs/01-story-design.md` — diwujudkan
 oleh tokoh kunci tiap alur: Pemimpin Aliansi (Ortodoks), Tuan Rubah
 (Unortodoks), dan Xue (Demonic). Tidak ada tokoh penawar tambahan.
+
+Catatan Fase 2: 6 tokoh baru di atas (Tetua Wu, Kapten Wei, Tuan Qian,
+Lao Chen, Bai Gu, A Zhu) muncul di Bab 2–3. `id rel` mereka DIUSULKAN
+untuk Lead — belum ada di `SCHEMA.md` §3, dan TIDAK dipakai di JSON
+cerita Fase 2 (JSON hanya memakai 10 id rel lama).
 
 ## Han Jin
 
@@ -407,3 +418,230 @@ oleh tokoh kunci tiap alur: Pemimpin Aliansi (Ortodoks), Tuan Rubah
     (ch1-demonic s6) dan memberi ujian membunuh tawanan (s11).
     Wajahnya selalu serius dan tanpa belas kasih — tidak pernah
     tersenyum / marah / sedih di Fase 1.
+
+## Tetua Wu
+
+`id rel` yang diusulkan: `tetua_wu` (untuk Lead — JANGAN dipakai di JSON cerita).
+
+- **Peran:** Tetua Aliansi Bela Diri; antagonis alur Ortodoks.
+  Tetua pengkhianat yang menjual lokasi Sekte Pedang Awan ke pasukan
+  bertopeng.
+- **Sifat:** Tenang, rapi, berhitung. Tidak pernah mengangkat suara —
+  ancamannya selalu dibungkus sopan santun. Percaya keseimbangan
+  kekuasaan antar sekte lebih penting daripada satu sekte.
+- **Hubungan:** Atasan Feng (yang ia ancam); rekan para tetua aliansi;
+  musuh Jin dan Lian; diawasi Kapten Wei.
+- **Rahasia:** Ia menjual sekte demi rahasia ilmu pedang Sekte Pedang
+  Awan + kedudukannya di aliansi. Ia juga yang memerintahkan
+  agen-agen bertopeng membakar bukti dan membungkam saksi.
+- **Penampilan:**
+  - **Wajah:** Tua, tetua aliansi yang dihormati empat puluh tahun
+    (usia pasti: bebas AI3). Kulit `#E8B48C` (Kulit 2, untuk tokoh
+    tua). Bentuk wajah, warna mata, hidung, bibir: bebas AI3 — yang
+    penting terbaca tenang, rapi, dan sulit dibaca; senyumnya tidak
+    pernah sampai ke mata.
+  - **Rambut:** Putih, disanggul rapi seperti tetua aliansi — detail
+    gaya: bebas AI3. Janggut putih pendek, terawat (jangan digambar
+    janggut panjang seperti Guru).
+  - **Tubuh + pakaian:** Perawakan tegak meski tua: bebas AI3.
+    Jubah tetua aliansi — warna: bebas AI3 (disarankan biru gelap +
+    aksen emas, selaras aula aliansi; warna jubah bukan kanon,
+    jangan jadikan patokan cerita).
+  - **Senjata / benda khas:** Segel tetua (cap segelnya adalah bukti
+    kejahatannya) — benda kecil, bukan senjata. Tidak ada pedang
+    yang disebut di cerita.
+  - **Ciri pembeda:** Segel tetua + senyum yang tidak sampai ke
+    mata. Tidak ada bekas luka / anting / tahi lalat yang disebut
+    di cerita — bebas AI3.
+  - **Ekspresi:** Belum ada portrait di Fase 2 (AI3 belum menggambar;
+    di JSON tokoh baru selalu `portrait: ""`). Ekspresi yang
+    dibutuhkan: `serious` (utama — tenang berhitung saat sidang),
+    `neutral` (wajah dasarnya yang sopan). Jangan gambar `angry`
+    meledak — Wu tidak pernah kehilangan kendali di depan umum.
+
+## Kapten Wei
+
+`id rel` yang diusulkan: `kapten_wei` (untuk Lead — JANGAN dipakai di JSON cerita).
+
+- **Peran:** Kapten penjaga Aliansi Bela Diri; sekutu Jin yang jujur.
+  Membantu Jin menyelidiki gudang + arsip; menjadi saksi di sidang
+  Bab 3.
+- **Sifat:** Jujur, tegak, tidak banyak bicara. Setia pada tugasnya,
+  bukan pada orang. Ia diam selama ini karena tidak tahu siapa yang
+  harus dipercaya — begitu ia percaya Jin, ia tidak goyah lagi.
+- **Hubungan:** Bawahan Pemimpin Aliansi; sekutu Jin dan Lian;
+  pengawas gudang; orang yang menangkap agen bertopeng di hutan.
+- **Rahasia:** Ia melihat sendiri orang-orang bertopeng keluar dari
+  gudang lewat pintu belakang pada malam pengiriman topeng — dan ia
+  menyimpan rahasia itu karena takut melapor pada orang yang salah.
+- **Penampilan:**
+  - **Wajah:** Kapten penjaga — kesan dewasa muda, tegak dan waspada
+    (usia pasti: bebas AI3). Kulit `#F4C8A0`. Bentuk wajah, warna
+    mata, hidung, bibir: bebas AI3 — yang penting terbaca jujur dan
+    tegak, bukan licik atau sombong.
+  - **Rambut:** Pendek, rapi seperti prajurit penjaga — detail gaya
+    dan warna: bebas AI3 (jangan samakan dengan sanggul Jin atau
+    rambut spike Mo).
+  - **Tubuh + pakaian:** Perawakan tegap prajurit: bebas AI3.
+    Jubah penjaga aliansi biru + zirah ringan — warna dan bentuk
+    zirah: bebas AI3 (disarankan biru Ortodoks `#3460A8` dengan
+    aksen perak; bukan kanon).
+  - **Senjata / benda khas:** Tidak ada senjata spesifik yang disebut
+    di cerita: bebas AI3. Di portrait bust, senjata tidak perlu
+    terlihat.
+  - **Ciri pembeda:** Lencana kapten penjaga — bentuknya: bebas AI3.
+    Tidak ada bekas luka / anting / tahi lalat yang disebut di
+    cerita — bebas AI3.
+  - **Ekspresi:** Belum ada portrait di Fase 2 (AI3 belum menggambar;
+    di JSON tokoh baru selalu `portrait: ""`). Ekspresi yang
+    dibutuhkan: `serious` (utama — bersaksi dan berjaga), `neutral`
+    (wajah dasarnya).
+
+## Tuan Qian
+
+`id rel` yang diusulkan: `tuan_qian` (untuk Lead — JANGAN dipakai di JSON cerita).
+
+- **Peran:** Saudagar besar kota pasar, pendana pasukan bertopeng.
+  Antagonis alur Unortodoks. Pemberi pekerjaan Jin di Bab 2,
+  yang dibongkar Jin di lelang pasar gelap Bab 3.
+- **Sifat:** Sopan, sabar, tidak pernah meninggikan suara.
+  Menghitung segala sesuatu dengan perak — termasuk nyawa. Tidak
+  pernah mengotori tangannya sendiri; ia selalu membayar orang
+  lain untuk melakukannya.
+- **Hubungan:** Majikan para pembunuh bertopeng (lewat perantara);
+  klien besar Tuan Rubah; musuh Jin, Mei, dan Dao. Lao Chen
+  mengenal namanya dari kabar, bukan secara pribadi.
+- **Rahasia:** Ia membayar pembantaian Sekte Pedang Awan karena
+  sekte itu menghalangi jalan dagang gunungnya — bukan dendam,
+  bukan ilmu sesat, hanya uang. Ia menyimpan buku pembayaran
+  sebagai jaminan atas para pembunuhnya.
+- **Penampilan:**
+  - **Wajah:** Saudagar paruh baya yang terawat (usia pasti:
+    bebas AI3). Kulit `#F4C8A0`. Bentuk wajah, warna mata, hidung,
+    bibir: bebas AI3 — yang penting terbaca sopan dan menghitung,
+    senyum saudagar yang tidak pernah mencapai mata.
+  - **Rambut:** Rapi, disanggul / ditata licin (bebas AI3 — jangan
+    samakan dengan sanggul murid Jin; ini sanggul saudagar kaya).
+  - **Tubuh + pakaian:** Perawakan makmur, tegap: bebas AI3.
+    Jubah sutra gelap dengan sulaman emas (warna: bebas AI3 —
+    JANGAN biru Ortodoks, JANGAN ungu kultus; hitam / abu gelap
+    dengan emas `#D4A017` disarankan, bukan kanon).
+  - **Senjata / benda khas:** Tidak ada senjata. Benda khasnya:
+    buku pembayaran bersampul hitam dan kantong perak — properti
+    cerita, bukan aksen portrait.
+  - **Ciri pembeda:** Cincin dagang emas di jari (bebas AI3).
+    Jangan tambahkan bekas luka — tangannya tidak pernah kotor.
+  - **Ekspresi (diusulkan untuk AI3, belum ada portrait Fase 2):**
+    `serious` — menawar dengan tenang; `smile` — senyum saudagar
+    saat menutup kesepakatan. Portrait di JSON Fase 2: `""`
+    (belum digambar).
+
+## Lao Chen
+
+`id rel` yang diusulkan: `lao_chen` (untuk Lead — JANGAN dipakai di JSON cerita).
+
+- **Peran:** Pemilik kedai teh tua di ujung kota pasar. Informan
+  kota; penengah yang hatinya di kota. Memberi Jin petunjuk +
+  tempat bersembunyi, dan mengatur jalan masuk ke lelang pasar
+  gelap.
+- **Sifat:** Tenang, sabar, pelit bicara. Tahu semua kabar, tapi
+  hanya memberi yang pantas dibayar — dengan perak, atau dengan
+  kejujuran.
+- **Hubungan:** Kenal semua orang di kota (Rubah, Mei, Dao; Qian
+  hanya lewat kabar). Memberi Jin petunjuk dan tempat
+  bersembunyi. Tidak memihak siapa pun kecuali kota itu sendiri.
+- **Rahasia:** Ia menyimpan catatan tentang setiap orang yang
+  pernah duduk di kedainya — termasuk pengembara yang menghilang
+  (yang dicari Mei). Ia menunggu seseorang yang pantas membaca
+  catatan itu.
+- **Penampilan:**
+  - **Wajah:** Tua, keriput halus (usia pasti: bebas AI3, tapi
+    harus terbaca lebih tua dari Rubah). Kulit `#E8B48C` (Kulit 2,
+    tokoh tua). Bentuk wajah, warna mata, hidung, bibir:
+    bebas AI3 — yang penting terbaca tenang dan tahu segalanya.
+  - **Rambut:** Putih, pendek / diikat sederhana (bebas AI3).
+    Janggut putih pendek (bebas AI3 — jangan samakan dengan
+    janggut panjang Guru).
+  - **Tubuh + pakaian:** Perawakan tua, sedikit membungkuk:
+    bebas AI3. Jubah sederhana warna teh / cokelat kusam
+    (bebas AI3 — jangan warna alur mana pun; ia netral).
+  - **Senjata / benda khas:** Teko teh dan cangkir — properti
+    kedai, bukan senjata. Tidak ada senjata yang disebut di
+    cerita.
+  - **Ciri pembeda:** Celemek kedai teh (bebas AI3). Tidak ada
+    bekas luka / anting yang disebut di cerita — bebas AI3.
+  - **Ekspresi (diusulkan untuk AI3, belum ada portrait Fase 2):**
+    `neutral` — menyeduh teh sambil mendengarkan; `smile` —
+    senyum tipis saat kabar yang ia beri terbukti benar.
+    Portrait di JSON Fase 2: `""` (belum digambar).
+
+## Bai Gu
+
+`id rel` yang diusulkan: `bai_gu` (untuk Lead — JANGAN dipakai di JSON cerita).
+
+- **Peran:** Murid senior Kultus Iblis, tangan kanan Tetua Kultus,
+  pengawas Jin di Bab 2–3.
+- **Sifat:** Dingin, teliti, setia pada Tetua sampai buta. Iri pada
+  Xue — ia yang seharusnya menjadi murid kesayangan, tapi Xue yang
+  dipilih untuk membawa Jin. Tidak pernah meninggikan suara;
+  ancamannya selalu berbisik.
+- **Hubungan:** Tangan kanan Tetua Kultus; pengawas — sekaligus
+  penjaga — Jin; iri pada Xue; memandang rendah Mo (terlalu
+  emosional) dan A Zhu (hanya pelayan).
+- **Rahasia:** Bai Gu tahu Xue merencanakan penghancuran altar —
+  dan ia membiarkannya berjalan, karena ia ingin Xue tertangkap
+  basah dan disingkirkan, supaya tempatnya sebagai murid
+  kesayangan kembali padanya.
+- **Penampilan:**
+  - **Wajah:** Dingin dan mengawasi — kesan usia dewasa muda,
+    lebih tua dari Jin dan Mo (tidak disebut di cerita: bebas
+    AI3). Bentuk wajah, warna mata, hidung, bibir: bebas AI3 —
+    yang penting terbaca seperti orang yang selalu mencatat
+    kesalahan orang lain.
+  - **Rambut:** Gaya dan warna rambut: bebas AI3 (jangan samakan
+    dengan rambut spike Mo atau rambut putih Xue).
+  - **Tubuh + pakaian:** Perawakan tegap murid senior: bebas AI3.
+    Jubah hitam kultus (warna kultus, jangan diganti).
+  - **Senjata / benda khas:** Pedang kultus — tidak disebut di
+    cerita, bebas AI3.
+  - **Ciri pembeda:** Namanya berarti "tulang putih" — apakah ia
+    memakai ornamen tulang atau tidak, bebas AI3. Tidak ada bekas
+    luka / anting / tahi lalat yang disebut di cerita — bebas AI3.
+  - **Ekspresi:** Belum ada portrait (AI3 belum menggambar) —
+    bebas AI3; yang penting terbaca dingin dan mengawasi, bukan
+    marah meledak seperti Mo.
+
+## A Zhu
+
+`id rel` yang diusulkan: `a_zhu` (untuk Lead — JANGAN dipakai di JSON cerita).
+
+- **Peran:** Pelayan muda kultus, korban ilmu iblis — ingatannya
+  dimakan sedikit demi sedikit.
+  Menunjukkan harga ilmu iblis dari sisi korban; membantu Jin
+  diam-diam.
+- **Sifat:** Lembut, penakut, tapi berani saat sudah memutuskan.
+  Ia sering lupa nama orang yang baru ia temui, tapi tidak pernah
+  lupa kebaikan yang ia terima.
+- **Hubungan:** Pelayan di kultus; dibantu Jin diam-diam; bagi
+  Tetua ia hanya perabot; Xue memperhatikannya — gadis ini adalah
+  gambaran nasib semua korban ilmu iblis.
+- **Rahasia:** A Zhu masih menyimpan satu kenangan yang belum
+  dimakan ilmu: wajah ibunya. Ia takut kenangan itu yang
+  berikutnya diambil — karena itu ia membantu Jin diam-diam,
+  berharap Jin menghancurkan altar sebelum gilirannya tiba.
+- **Penampilan:**
+  - **Wajah:** Muda, pucat — korban ilmu iblis (kanon: ingatannya
+    dimakan). Tatapannya sering kosong dan bingung. Bentuk wajah,
+    warna mata, hidung, bibir: bebas AI3 — yang penting terbaca
+    rapuh, bukan licik atau jahat.
+  - **Rambut:** Gaya dan warna rambut: bebas AI3.
+  - **Tubuh + pakaian:** Perawakan kecil dan kurus (korban ilmu
+    iblis): bebas AI3. Jubah pelayan kultus yang sederhana, warna
+    gelap — detail bebas AI3.
+  - **Senjata / benda khas:** Tidak ada.
+  - **Ciri pembeda:** Tatapan kosong saat lupa; ia sering
+    menggenggam sesuatu — mangkuk obat, kain — seperti jangkar
+    ingatan. Detail ini bebas AI3, bukan kanon cerita.
+  - **Ekspresi:** Belum ada portrait (AI3 belum menggambar) —
+    bebas AI3; yang penting terbaca takut dan bingung, bukan
+    berani menantang.
