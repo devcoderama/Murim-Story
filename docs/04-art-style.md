@@ -126,6 +126,7 @@ Ekspresi yang diizinkan (SCHEMA §5): `neutral`, `smile`, `angry`,
 | `bg_market_day` | Pasar siang: kios warna-warni, lampion, rumah |
 | `bg_forest_night` | Hutan malam: bulan, kunang-kunang, pinus gelap |
 | `bg_village_dusk` | Desa senja: rumah + asap cerobong, sungai, lampion |
+| `bg_title` | Latar judul: pegunungan fajar berkabut, siluet Sekte Pedang Awan di puncak, teratai hitam samar; tengah gelap untuk judul + tombol menu |
 
 ## 7. Aturan membuat aset lanjutan (Fase 2)
 
@@ -145,3 +146,15 @@ Ekspresi yang diizinkan (SCHEMA §5): `neutral`, `smile`, `angry`,
    assets/manifest.json`, dan pastikan tidak ada id yatim.
 8. Jangan commit APK/binary ke git. PNG aset adalah satu-satunya
    biner yang diizinkan di repo ini.
+
+## 8. Ikon aplikasi — `icon.png` (root proyek, bukan di `assets/`)
+
+- Ukuran **512×512**, RGBA, persegi. Emblem pixel art: **pedang tegak
+  emas + teratai hitam** (kelopak gelap dengan outline emas) di atas
+  latar gelap tinta `#101020` + bingkai emas.
+- **Tanpa teks** — tidak terbaca di ukuran kecil. Siluet harus tetap
+  terbaca saat diperkecil ke 48×48 (ikon di HP): pedang emas vertikal
+  di tengah + teratai hitam di dasar.
+- **Jangan daftarkan di `assets/manifest.json`** — ikon bukan aset
+  cerita. Lead yang memasangnya di `project.godot` (`config/icon`).
+  `icon.png` adalah satu-satunya PNG di luar `assets/` yang diizinkan.
