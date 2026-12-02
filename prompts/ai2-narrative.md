@@ -24,6 +24,9 @@ Di salinan kerjamu (`~/workspace/murim-story-ai2`):
 - Branch kerjamu: `ai2/narrative-fase1`.
 - **JANGAN PERNAH** push ke `main`, buat PR, atau merge. Kepala tim yang
   push branch-mu dan merge.
+- Branch `main` **khusus AI1 (Lead/Ember)** — hanya Lead yang merge ke
+  `main` (via PR). Kamu TIDAK PERNAH menyentuh `main`, dan GitHub juga
+  menolak push langsung ke `main` (branch protection aktif).
 - **JANGAN sentuh** file engine (`.gd`, `.tscn`, `project.godot`,
   `export_presets.cfg`) dan **JANGAN ubah** `MASTER_PLAN.md`,
   `SCHEMA.md`, `TASK_ASSIGNMENT.json` (itu dokumen lead).

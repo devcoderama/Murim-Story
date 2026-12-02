@@ -17,9 +17,10 @@ memutuskan sendiri soal arah proyek.
 
 ## Aturan branch (WAJIB)
 
-- `main` — HANYA Ember yang merge ke sini, HANYA via Pull Request.
-  Push langsung ke `main` DITOLAK (branch protection aktif — menunggu
-  konfirmasi sudo GitHub Rams).
+- `main` — **khusus AI1 (Lead/Ember)**. HANYA Ember yang merge ke sini,
+  HANYA via Pull Request. Push langsung ke `main` DITOLAK (branch
+  protection aktif — rule id 87212809: Require PR + no bypass, berlaku
+  juga untuk admin). AI2/AI3 TIDAK PERNAH menyentuh `main`.
 - `core/lead-engine` — branch kerja Ember (lead).
 - `ai2/narrative-fase1` — branch kerja AI2. AI2 push HANYA ke branch ini.
 - `ai3/asset-fase1` — branch kerja AI3. AI3 push HANYA ke branch ini.

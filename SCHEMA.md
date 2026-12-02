@@ -159,7 +159,8 @@ Flag baru HANYA boleh ditambah lead (update daftar ini + beri tahu tim).
 - **Portrait** — `char_<nama>_<ekspresi>`:
   `char_hanjin_neutral`, `char_hanjin_angry`, `char_lian_smile`,
   `char_guru_old`. Ekspresi yang diizinkan: `neutral`, `smile`,
-  `angry`, `sad`, `serious`, `shocked`.
+  `angry`, `sad`, `serious`, `shocked`, `old` (khusus penanda usia —
+  mis. `char_guru_old`).
 - **UI** — `ui_<nama>`: `ui_dialogue_box`, `ui_choice_btn`,
   `ui_karma_icon`, `ui_path_ortodoks`, `ui_path_unortodoks`,
   `ui_path_demonic`, `ui_save_icon`.
