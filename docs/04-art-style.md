@@ -94,14 +94,20 @@ Aset Fase 1 dibuat **programatik** (bukan AI image generation), supaya
 | `char_hanjin_neutral` | Han Jin, 17 th, murid Sekte Pedang Awan | biru | sanggul + pin emas |
 | `char_hanjin_angry` | Han Jin | biru | alis miring ke dalam, mulut datar |
 | `char_hanjin_sad` | Han Jin | biru | alis naik ke dalam, mulut melengkung ke bawah |
+| `char_hanjin_serious` | Han Jin | biru | sanggul + pin emas, alis datar |
+| `char_hanjin_smile` | Han Jin | biru | sanggul + pin emas, mata tertutup senyum |
 | `char_guru_old` | Guru (sekarat di prolog) | cokelat | rambut + janggut putih |
 | `char_lian_smile` | Lian, kakak seperguruan | jade | rambut panjang + jepit emas, mata tertutup senyum |
 | `char_lian_neutral` | Lian | jade | sama, mata terbuka |
+| `char_lian_serious` | Lian | jade | rambut panjang + jepit emas, alis datar |
 | `char_feng_serious` | Feng, rival | biru gelap | ikat kepala merah |
 | `char_tuan_rubah_smile` | Tuan Rubah, makelar | ungu | telinga rubah oranye |
 | `char_mei_neutral` | Mei, pengembara | teal | sanggul + pin emas |
+| `char_mei_smile` | Mei | teal | sanggul + pin emas, mata tertutup senyum |
 | `char_dao_serious` | Dao, target jadi kawan | abu gelap | bekas luka di pipi |
 | `char_xue_neutral` | Xue, nona muda kultus | hitam | rambut putih panjang + mata merah |
+| `char_xue_smile` | Xue | hitam | rambut putih panjang + mata merah, mata tertutup senyum tipis |
+| `char_xue_sad` | Xue | hitam | rambut putih panjang + mata merah, alis naik ke dalam |
 | `char_mo_angry` | Mo, rival kultus | hitam | rambut spike + mata merah |
 | `char_pemimpin_aliansi_serious` | Pemimpin Aliansi | biru + emas | ikat kepala emas, janggut pendek |
 | `char_tetua_kultus_serious` | Tetua Kultus | ungu gelap | tudung |
