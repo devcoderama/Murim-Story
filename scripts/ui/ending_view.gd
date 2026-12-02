@@ -10,16 +10,22 @@ func _ready() -> void:
 	UiTheme.full_rect(self)
 	var bg := ColorRect.new()
 	bg.color = UiTheme.COL_BG
+	bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	UiTheme.full_rect(bg)
 	add_child(bg)
 
 
 func show_ending(ending: Dictionary) -> void:
+	# CenterContainer (bukan PRESET_CENTER pada VBox): preset itu
+	# mempertahankan rect 0x0 saat dipanggil sebelum anak ditambah,
+	# sehingga konten menempel di atas layar (bug 2 Des 09:21).
+	var center := CenterContainer.new()
+	UiTheme.full_rect(center)
+	add_child(center)
 	var vbox := VBoxContainer.new()
-	vbox.set_anchors_preset(Control.PRESET_CENTER)
 	vbox.custom_minimum_size = Vector2(600, 0)
 	vbox.add_theme_constant_override("separation", 16)
-	add_child(vbox)
+	center.add_child(vbox)
 
 	var path_l := UiTheme.make_label("ENDING — " + str(ending.get("path", "")).to_upper(), 22, UiTheme.COL_MUTED)
 	path_l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER

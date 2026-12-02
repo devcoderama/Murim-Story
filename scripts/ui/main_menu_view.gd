@@ -21,24 +21,32 @@ func _ready() -> void:
 		tex.texture = title_bg
 		tex.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		tex.stretch_mode = TextureRect.STRETCH_SCALE
+		tex.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		UiTheme.full_rect(tex)
 		add_child(tex)
 		# Bayangan gelap supaya judul + tombol tetap terbaca di atas gambar.
 		var shade := ColorRect.new()
 		shade.color = Color(0, 0, 0, 0.35)
+		shade.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		UiTheme.full_rect(shade)
 		add_child(shade)
 	else:
 		var bg := ColorRect.new()
 		bg.color = UiTheme.COL_BG
+		bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		UiTheme.full_rect(bg)
 		add_child(bg)
 
+	# CenterContainer (bukan PRESET_CENTER pada VBox): preset itu
+	# mempertahankan rect 0x0 saat dipanggil sebelum anak ditambah,
+	# sehingga menu menempel di atas layar (bug 2 Des 09:21).
+	var center := CenterContainer.new()
+	UiTheme.full_rect(center)
+	add_child(center)
 	var vbox := VBoxContainer.new()
-	vbox.set_anchors_preset(Control.PRESET_CENTER)
 	vbox.custom_minimum_size = Vector2(560, 0)
 	vbox.add_theme_constant_override("separation", 18)
-	add_child(vbox)
+	center.add_child(vbox)
 
 	var title := UiTheme.make_label("MURIM", 72, UiTheme.COL_GOLD)
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
